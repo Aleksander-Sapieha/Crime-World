@@ -1,8 +1,12 @@
+// File: Aleksander-Sapieha/Crime-World/src/player.h
+// COPYRIGHT: Public domain
+// PURPOSE: Create the player struct, and create functions defined in player.c
+
+// Make sure the header is included one once
 #ifndef _PLAYER_H
 #define _PLAYER_H 1
 
 #include "crime_bool.h"
-
 typedef struct {
     char name[50];
     int health;

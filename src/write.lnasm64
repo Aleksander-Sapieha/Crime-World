@@ -1,3 +1,10 @@
+; File: Aleksander-Sapieha/Crime-World/src/time.lnasm64
+; COPYRIGHT: Public domain
+; PURPOSE: Define a function to print a character. Used in crime_io.h
+; For Windows, use write.wnasm64 instead
+
+.global write_char
+
 global write_char
 section .bss
     char_buffer resb 1
@@ -13,4 +20,5 @@ write_char:
     syscall
     ret
 
+; Avoid warning about the stack being executable, which is not needed for this code.
 section .note.GNU-stack noalloc noexec nowrite progbits

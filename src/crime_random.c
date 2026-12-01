@@ -1,5 +1,11 @@
+// File: Aleksander-Sapieha/Crime-World/src/crime_bool.h
+// COPYRIGHT: Public domain
+// PURPOSE: Define functions related to randomness
+
+// Header file
 #include "crime_random.h"
 
+// Roll a random number
 int random_int(int min, int max, long seed) {
     // Simple linear congruential generator (LCG) for pseudo-random numbers
     seed = (seed * 1103515245 + 12345) & 0x7fffffff;

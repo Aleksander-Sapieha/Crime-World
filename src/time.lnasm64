@@ -1,3 +1,8 @@
+; File: Aleksander-Sapieha/Crime-World/src/time.lnasm64
+; COPYRIGHT: Public domain
+; PURPOSE: Use linux syscalls to get the current time.
+; For Windows, use time.wnasm64 instead.
+
 global get_time
 
 section .bss
@@ -13,4 +18,5 @@ get_time:
     mov [time_buffer], rax
     ret
 
+; Avoid warning about the stack being executable, which is not needed for this code.
 section .note.GNU-stack noalloc noexec nowrite progbits

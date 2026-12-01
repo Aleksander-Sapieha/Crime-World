@@ -1,8 +1,14 @@
+# FILE: Aleksander-Sapieha/Crime-World/.gitattributes
+# COPYRIGHT: Public domain
+# PURPOSE: Make github display assembly files correctly.
+
+# Bind extensions to the correct language...
 *.lnasm64 linguist-language=Assembly
 *.wnasm64 linguist-language=Assembly
 *.gitattributes linguist-language=gitattributes
 *.gitignore linguist-language=ignorelist
 
+# ...and enable detecting them
 *.lnasm64 linguist-detectable=true
 *.wnasm64 linguist-detectable=true
 *.gitattributes linguist-detectable=true

@@ -1,3 +1,8 @@
+; File: Aleksander-Sapieha/Crime-World/src/time.lnasm64
+; COPYRIGHT: Public domain
+; PURPOSE: Get the current time, and export it to a .obj.
+; For Linux, use time.lnasm64 instead.
+
 extern GetSystemTimeAsFileTime
 
 global get_time

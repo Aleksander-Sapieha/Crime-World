@@ -1,9 +1,14 @@
+// File: Aleksander-Sapieha/Crime-World/src/player.c
+// COPYRIGHT: Public domain
+// PURPOSE: Define functions created in player.h
+
 #include "player.h"
 
 #include "crime_bool.h"
 #include "crime_str.h"
 #include "crime_io.h"
 
+// Initialize the player with default stats
 Player create_player(const char *name) {
     Player player;
     _strcpy(player.name, name);
@@ -17,6 +22,7 @@ Player create_player(const char *name) {
     return player;
 }
 
+// Print stats to the player
 void print_player_info(const Player *player) {
     char buffer[12]; // Buffer to hold string representation of integers
     write("Player Info:\n");

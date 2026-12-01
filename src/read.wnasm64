@@ -1,3 +1,8 @@
+; File: Aleksander-Sapieha/Crime-World/src/read.wnasm64
+; COPYRIGHT: Public domain
+; PURPOSE: Exporting a function to read input from stdin in Windows x86-64 assembly. 
+; For Linux, use read.lnasm64 instead.
+
 global read_input
 extern ReadFile
 extern GetStdHandle

@@ -1,14 +1,21 @@
+; File: Aleksander-Sapieha/Crime-World/src/start.wnasm64
+; COPYRIGHT: Public domain
+; PURPOSE: Call the crime_main function defined in main.c, and redirect it to _start
+; For Linux, use start.lnasm64 instead.
+
 extern crime_main
 extern NtTerminateProcess
 
 section .text
 global _start
 
+; Actual main function...
 _start:
     sub rsp, 40
 
-    call crime_main
+    call crime_main ; ...that calls the crime_main function from main.c
 
+    ; Close the program after finishing
     mov edx, eax
     mov rcx, -1
     call NtTerminateProcess

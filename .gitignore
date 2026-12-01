@@ -1,4 +1,16 @@
+# FILE: Aleksander-Sapieha/Crime-World/.gitignore
+# COPYRIGHT: Public domain
+# PURPOSE: Disable certain files from appearing on Github.
+
+
+# Linux object files
 *.o
+
+# Windows object files
 *.obj
+
+# Linux executable
 crime
+
+# Windows executable
 CrimeWorld.exe

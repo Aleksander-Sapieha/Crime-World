@@ -1,11 +1,22 @@
+; File: Aleksander-Sapieha/Crime-World/src/start.lnasm64
+; COPYRIGHT: Public domain
+; PURPOSE: Call the crime_main function defined in main.c, and redirect it to _start
+; For Windows, use start.wnasm64 instead.
+
+; Take the function from C 
 extern crime_main
+
 section .text
     global _start
 
+; The actual main function
 _start:
-    call crime_main
+    call crime_main ; Defined in main.c
+
+    ; Exit the program with the return value of crime_main
     mov edi, eax
     mov eax, 60
     syscall
 
+; Avoid warning about the stack being executable, which is not needed for this code.
 section .note.GNU-stack noalloc noexec nowrite progbits
