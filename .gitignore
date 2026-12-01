@@ -1,5 +1,4 @@
 *.o
 *.obj
-*.Lib
 crime
 CrimeWorld.exe
