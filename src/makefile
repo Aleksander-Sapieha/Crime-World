@@ -4,10 +4,10 @@ all: asm c
 	@ld write.o read.o start.o time.o crime_io.o crime_str.o crime_random.o crime_time.o player.o main.o -o crime
 
 asm:
-	@nasm -f elf64 start.asm -o start.o
-	@nasm -f elf64 write.asm -o write.o
-	@nasm -f elf64 read.asm -o read.o
-	@nasm -f elf64 time.asm -o time.o
+	@nasm -f elf64 start.lnasm64 -o start.o
+	@nasm -f elf64 write.lnasm64 -o write.o
+	@nasm -f elf64 read.lnasm64 -o read.o
+	@nasm -f elf64 time.lnasm64 -o time.o
 
 c:
 	@gcc -c main.c -o main.o -ffreestanding -fno-stack-protector -fno-pie -fno-asynchronous-unwind-tables -nostdlib
