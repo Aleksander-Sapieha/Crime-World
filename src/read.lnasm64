@@ -9,3 +9,5 @@ read_input:
     xor rax, rax
     syscall
     ret
+
+section .note.GNU-stack noalloc noexec nowrite progbits

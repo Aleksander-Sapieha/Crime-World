@@ -2,6 +2,7 @@
 
 #include "crime_bool.h"
 #include "crime_str.h"
+#include "crime_io.h"
 
 Player create_player(const char *name) {
     Player player;
@@ -32,5 +33,11 @@ void print_player_info(const Player *player) {
     write(buffer);
     write("\nWanted: ");
     write(player->wanted ? "Yes" : "No");
+    write("\nDays Survived: ");
+    itob(player->days_survived, buffer);
+    write(buffer);
+    write("\nStamina: ");
+    itob(player->stamina, buffer);
+    write(buffer);
     write("\n");
 }

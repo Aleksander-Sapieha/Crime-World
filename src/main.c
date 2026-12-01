@@ -109,6 +109,8 @@ int crime_main(){
                     player.hunger -= 10;
                     player.money -= 5;
                     clamp_stats(&player);
+
+
                 }
                 else if (input[0] == '2') {
                     if (player.stamina >= 100) {
@@ -118,6 +120,7 @@ int crime_main(){
                     player.stamina += 20;
                     player.health += 10;
                     clamp_stats(&player);
+
                 }
                 else if (input[0] == '3') {
                     if (player.stamina < 10) {
@@ -127,6 +130,7 @@ int crime_main(){
                     player.money += 1;
                     player.stamina -= 10;
                     clamp_stats(&player);
+
                 }
                 else if (input[0] == '4') {
                     if (player.stamina < 10) {
@@ -137,6 +141,7 @@ int crime_main(){
                     player.money += 50;
                     player.stamina -= 5;
                     clamp_stats(&player);
+
                 }
                 else if (input[0] == '5') {
                     break;

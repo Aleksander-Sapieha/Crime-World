@@ -7,3 +7,5 @@ _start:
     mov edi, eax
     mov eax, 60
     syscall
+
+section .note.GNU-stack noalloc noexec nowrite progbits
