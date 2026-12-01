@@ -3,5 +3,7 @@
 *.gitattributes linguist-language=gitattributes
 *.gitignore linguist-language=ignorelist
 
+*.lnasm64 linguist-detectable=true
+*.wnasm64 linguist-detectable=true
 *.gitattributes linguist-detectable=true
 *.gitignore linguist-detectable=true
