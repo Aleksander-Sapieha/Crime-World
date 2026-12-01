@@ -1,6 +1,7 @@
 // File: Aleksander-Sapieha/Crime-World/src/crime_lib.h
 // COPYRIGHT: Public domain
 // PURPOSE: Define miscellaneous functions and constants
+// CONTACT: Aleksander Sapieha <sourceguy68@gmail.com>
 
 // Make sure the header is included only once
 #ifndef CRIME_LIB_H

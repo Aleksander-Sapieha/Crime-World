@@ -1,6 +1,7 @@
 ; File: Aleksander-Sapieha/Crime-World/src/time.lnasm64
 ; COPYRIGHT: Public domain
 ; PURPOSE: Use linux syscalls to get the current time.
+; CONTACT: Aleksander Sapieha <sourceguy68@gmail.com> 
 ; For Windows, use time.wnasm64 instead.
 
 global get_time

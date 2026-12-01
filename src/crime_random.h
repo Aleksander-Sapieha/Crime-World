@@ -1,6 +1,7 @@
 // File: Aleksander-Sapieha/Crime-World/src/crime_random.h
 // COPYRIGHT: Public domain
 // PURPOSE: Create functions related to randomness
+// CONTACT: Aleksander Sapieha <sourceguy68@gmail.com>
 
 // Make sure the header is included only once
 #ifndef _CRIME_RANDOM_H

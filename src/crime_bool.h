@@ -1,6 +1,7 @@
 // File: Aleksander-Sapieha/Crime-World/src/crime_bool.h
 // COPYRIGHT: Public domain
 // PURPOSE: Define the bool related constants
+// CONTACT: Aleksander Sapieha <sourceguy68@gmail.com>
 
 #ifndef _CRIME_BOOL_H
 #define _CRIME_BOOL_H 1

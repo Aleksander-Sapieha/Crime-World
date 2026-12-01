@@ -1,6 +1,7 @@
 // File: Aleksander-Sapieha/Crime-World/src/player.c
 // COPYRIGHT: Public domain
 // PURPOSE: Define functions created in player.h
+// CONTACT: Aleksander Sapieha <sourceguy68@gmail.com>
 
 #include "player.h"
 

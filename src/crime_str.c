@@ -1,6 +1,7 @@
 // File: Aleksander-Sapieha/Crime-World/src/crime_str.h
 // COPYRIGHT: Public domain
 // PURPOSE: Define functions created in crime_str.h
+// CONTACT: Aleksander Sapieha <sourceguy68@gmail.com>
 
 // Include required headers
 #include "crime_str.h"

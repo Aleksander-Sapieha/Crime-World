@@ -1,6 +1,7 @@
 // File: Aleksander-Sapieha/Crime-World/src/crime_io.c
 // COPYRIGHT: Public domain
 // PURPOSE: Define the bool related constants
+// CONTACT: Aleksander Sapieha <sourceguy68@gmail.com>
 
 // Include the header file
 #include "crime_io.h"

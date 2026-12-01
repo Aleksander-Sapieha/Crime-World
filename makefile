@@ -1,6 +1,7 @@
 # FILE: Aleksander-Sapieha/Crime-World/makefile
 # COPYRIGHT: Public domain
 # PURPOSE: Build script for the Crime-World project
+# CONTACT: Aleksander Sapieha <sourceguy68@gmail.com> 
 
 
 

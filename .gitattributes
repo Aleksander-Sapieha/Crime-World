@@ -1,6 +1,7 @@
 # FILE: Aleksander-Sapieha/Crime-World/.gitattributes
 # COPYRIGHT: Public domain
 # PURPOSE: Make github display assembly files correctly.
+# CONTACT: Aleksander Sapieha <sourceguy68@gmail.com> 
 
 # Bind extensions to the correct language...
 *.lnasm64 linguist-language=Assembly

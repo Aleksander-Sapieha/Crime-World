@@ -1,6 +1,7 @@
 // File: Aleksander-Sapieha/Crime-World/src/crime_io.h
 // COPYRIGHT: Public domain
 // PURPOSE: Create functions defined in crime_io.c
+// CONTACT: Aleksander Sapieha <sourceguy68@gmail.com>
 
 // Make sure the header is included one once
 #ifndef _CRIME_IO_H

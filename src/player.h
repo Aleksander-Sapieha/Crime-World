@@ -1,6 +1,7 @@
 // File: Aleksander-Sapieha/Crime-World/src/player.h
 // COPYRIGHT: Public domain
 // PURPOSE: Create the player struct, and create functions defined in player.c
+// CONTACT: Aleksander Sapieha <sourceguy68@gmail.com>
 
 // Make sure the header is included one once
 #ifndef _PLAYER_H

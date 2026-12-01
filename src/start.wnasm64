@@ -1,6 +1,7 @@
 ; File: Aleksander-Sapieha/Crime-World/src/start.wnasm64
 ; COPYRIGHT: Public domain
 ; PURPOSE: Call the crime_main function defined in main.c, and redirect it to _start
+; CONTACT: Aleksander Sapieha <sourceguy68@gmail.com> 
 ; For Linux, use start.lnasm64 instead.
 
 extern crime_main

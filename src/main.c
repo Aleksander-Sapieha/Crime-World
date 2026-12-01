@@ -1,6 +1,7 @@
 // File: Aleksander-Sapieha/Crime-World/src/main.c
 // COPYRIGHT: Public domain
 // PURPOSE: Define the main function, and the gamed logic
+// CONTACT: Aleksander Sapieha <sourceguy68@gmail.com>
 
 // Defined in assembly
 extern long read_input(char *buffer, long size);

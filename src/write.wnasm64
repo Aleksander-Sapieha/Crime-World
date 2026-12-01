@@ -1,6 +1,7 @@
 ; File: Aleksander-Sapieha/Crime-World/src/time.lnasm64
 ; COPYRIGHT: Public domain
 ; PURPOSE: Define a function to print a character. Used in crime_io.h
+; CONTACT: Aleksander Sapieha <sourceguy68@gmail.com> 
 ; For Linux, use write.lnasm64 instead.global write_char
 
 
