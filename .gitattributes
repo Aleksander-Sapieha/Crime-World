@@ -1,4 +1,6 @@
 *.lnasm64 linguist-language=Assembly
 *.gitattributes linguist-language=gitattributes
+*.gitignore linguist-language="Ignore list"
 
 *.gitattributes linguist-detectable=true
+*.gitignore linguist-detectable=true
