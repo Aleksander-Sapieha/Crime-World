@@ -1,5 +1,4 @@
 global write_char
-
 section .bss
     char_buffer resb 1
 

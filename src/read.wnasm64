@@ -1,0 +1,31 @@
+global read_input
+extern ReadFile
+extern GetStdHandle
+
+section .text
+
+read_input:
+    ; Reserve shadow space and local variables
+    sub rsp, 72
+
+    ; Preserve incoming arguments
+    mov [rsp + 40], rcx
+    mov [rsp + 48], rdx
+
+    ; Get STD_INPUT_HANDLE (-10)
+    mov rcx, -10
+    call GetStdHandle
+
+    ; ReadFile(handle, buffer, size, bytesRead, NULL)
+    mov rcx, rax
+    mov rdx, [rsp + 40]
+    mov r8, [rsp + 48]
+    lea r9, [rsp + 56]
+
+    mov qword [rsp + 32], 0
+
+    call ReadFile
+
+    ; Return ReadFile's BOOL result in EAX
+    add rsp, 72
+    ret

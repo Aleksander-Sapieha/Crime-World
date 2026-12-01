@@ -1,0 +1,16 @@
+extern crime_main
+extern NtTerminateProcess
+
+section .text
+global _start
+
+_start:
+    sub rsp, 40
+
+    call crime_main
+
+    mov edx, eax
+    mov rcx, -1
+    call NtTerminateProcess
+
+    ud2

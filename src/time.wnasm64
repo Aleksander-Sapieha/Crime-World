@@ -1,0 +1,17 @@
+extern GetSystemTimeAsFileTime
+
+global get_time
+global time_buffer
+
+section .bss
+    time_buffer resb 20
+
+section .text
+get_time:
+    sub rsp, 40
+
+    lea rcx, [rel time_buffer]
+    call GetSystemTimeAsFileTime
+
+    add rsp, 40
+    ret
