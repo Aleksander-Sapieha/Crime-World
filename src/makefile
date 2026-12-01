@@ -16,5 +16,9 @@ c:
 	@gcc -c player.c -o player.o -ffreestanding -fno-stack-protector -fno-pie -fno-asynchronous-unwind-tables -nostdlib
 	@gcc -c crime_random.c -o crime_random.o -ffreestanding -fno-stack-protector -fno-pie -fno-asynchronous-unwind-tables -nostdlib
 	@gcc -c crime_time.c -o crime_time.o -ffreestanding -fno-stack-protector -fno-pie -fno-asynchronous-unwind-tables -nostdlib
+
 clean:
 	@rm -rf *.o crime
+
+install: all
+	@install -m 755 crime /usr/local/bin/crime
