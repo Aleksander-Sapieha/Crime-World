@@ -1,1 +1,4 @@
 *.lnasm64 linguist-language=Assembly
+*.gitattributes linguist-language=gitattributes
+
+*.gitattributes linguist-detectable=true
