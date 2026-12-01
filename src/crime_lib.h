@@ -1,0 +1,14 @@
+#ifndef CRIME_LIB_H
+#define CRIME_LIB_H 1
+
+#if defined(__x86_64__) || defined(_M_X64)
+    #ifdef _WIN32
+        typedef unsigned long long size_t;
+    #else
+        typedef unsigned long size_t;
+    #endif // _WIN32
+#else
+    typedef unsigned int size_t;
+#endif // Define size_t based on architecture
+
+#endif // CRIME_LIB_H

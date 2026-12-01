@@ -5,6 +5,7 @@ extern long read_input(char *buffer, long size);
 #include "player.h"
 #include "crime_time.h"
 #include "crime_random.h"
+#include "crime_lib.h"
 
 void clamp_stats(Player *player) {
     if (player->health < 0) player->health = 0;
@@ -23,14 +24,16 @@ int crime_main(){
         write("1. Play\n");
         write("2. Quit\n");
         write("> ");
-        long choice = read_input(input, 2);
+        size_t input_size = 2;
+        long choice = read_input(input, input_size);
         if (choice > 0 && input[choice - 1] == '\n') {
             input[choice - 1] = '\0';
         }
         if (input[0] == '1') {
             write("What is your name?\n> ");
             char name[100];
-            choice = read_input(name, sizeof(name));
+            size_t name_size = sizeof(name);
+            choice = read_input(name, name_size);
             if (choice > 0 && name[choice - 1] == '\n') {
                 name[choice - 1] = '\0';
             }
@@ -58,7 +61,8 @@ int crime_main(){
                     write("You start feeling like you're being watched.\n");
                     write("Press enter to continue...\n");
                     char input[2];
-                    read_input(input, sizeof(input)); // Wait for user input
+                    size_t input_size = sizeof(input);
+                    read_input(input, input_size); // Wait for user input
                 }
                 if (player.days_survived == 10 && player.wanted) {
                     write("The police have caught you. Game over.\n");
@@ -93,7 +97,8 @@ int crime_main(){
                 write("4. Commit Crime\n");
                 write("5. Quit\n");
                 write("> ");
-                choice = read_input(input, 2);
+                size_t input_size = 2;
+                choice = read_input(input, input_size);
                 if (choice > 0 && input[choice - 1] == '\n') {
                     input[choice - 1] = '\0';
                 }
