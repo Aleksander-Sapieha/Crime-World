@@ -1,0 +1,36 @@
+#include "player.h"
+
+#include "crime_bool.h"
+#include "crime_str.h"
+
+Player create_player(const char *name) {
+    Player player;
+    _strcpy(player.name, name);
+    player.name[sizeof(player.name) - 1] = '\0'; // Ensure null-termination
+    player.health = 100;
+    player.hunger = 0;
+    player.money = 0;
+    player.wanted = false;
+    player.days_survived = 0;
+    player.stamina = 90; // Initialize stamina to 90
+    return player;
+}
+
+void print_player_info(const Player *player) {
+    char buffer[12]; // Buffer to hold string representation of integers
+    write("Player Info:\n");
+    write("Name: ");
+    write(player->name);
+    write("\nHealth: ");
+    itob(player->health, buffer);
+    write(buffer);
+    write("\nHunger: ");
+    itob(player->hunger, buffer);
+    write(buffer);
+    write("\nMoney: ");
+    itob(player->money, buffer);
+    write(buffer);
+    write("\nWanted: ");
+    write(player->wanted ? "Yes" : "No");
+    write("\n");
+}
