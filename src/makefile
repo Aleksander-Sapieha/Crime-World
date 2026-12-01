@@ -2,6 +2,10 @@
 # COPYRIGHT: Public domain
 # PURPOSE: Build script for the Crime-World project
 # CONTACT: Aleksander Sapieha <sourceguy68@gmail.com> 
+#
+# FUNCTIONAL DESCRIPTION:
+#   PROGRAM WILL:
+#		1. Compile all files into an executable for Windows and Linux
 
 # Constants
 CC = gcc # C compiler for Linux
