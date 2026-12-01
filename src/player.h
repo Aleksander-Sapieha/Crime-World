@@ -8,7 +8,7 @@ typedef struct {
     int health;
     int hunger;
     int money;
-    _bool wanted;
+    bool wanted;
     int days_survived;
     int stamina;
 } Player;
