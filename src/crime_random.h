@@ -1,4 +1,4 @@
-// File: Aleksander-Sapieha/Crime-World/src/crime_bool.h
+// File: Aleksander-Sapieha/Crime-World/src/crime_random.h
 // COPYRIGHT: Public domain
 // PURPOSE: Create functions related to randomness
 

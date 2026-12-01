@@ -1,5 +1,11 @@
+// File: Aleksander-Sapieha/Crime-World/src/crime_str.h
+// COPYRIGHT: Public domain
+// PURPOSE: Define functions created in crime_str.h
+
+// Include required headers
 #include "crime_str.h"
 
+// This function copies a string
 char *_strcpy(char *dest, const char *src) {
     char *saved = dest;
     while ((*dest++ = *src++) != '\0') {
@@ -8,6 +14,7 @@ char *_strcpy(char *dest, const char *src) {
     return saved;
 }
 
+// Copy an int to a buffer
 void itob (int num, char *buffer) {
     int i = 0;
     int isNegative = num < 0;

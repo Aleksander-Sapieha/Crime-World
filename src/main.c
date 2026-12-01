@@ -1,5 +1,11 @@
+// File: Aleksander-Sapieha/Crime-World/src/main.c
+// COPYRIGHT: Public domain
+// PURPOSE: Define the main function, and the gamed logic
+
+// Defined in assembly
 extern long read_input(char *buffer, long size);
 
+// All required includes
 #include "crime_io.h"
 #include "crime_bool.h"
 #include "player.h"
@@ -7,6 +13,7 @@ extern long read_input(char *buffer, long size);
 #include "crime_random.h"
 #include "crime_lib.h"
 
+// Make sure stats don't go above 100 or below 0
 void clamp_stats(Player *player) {
     if (player->health < 0) player->health = 0;
     if (player->health > 100) player->health = 100;
@@ -17,8 +24,11 @@ void clamp_stats(Player *player) {
     if (player->stamina > 100) player->stamina = 100;
 }
 
+
+// Main login of the game
 int crime_main(){
     char input[2];
+    // Main menu
     while (true){
         write("=== CRIME WORLD ===\n");
         write("1. Play\n");
@@ -29,30 +39,37 @@ int crime_main(){
         if (choice > 0 && input[choice - 1] == '\n') {
             input[choice - 1] = '\0';
         }
-        if (input[0] == '1') {
-            write("What is your name?\n> ");
+        if (input[0] == '1') { // If player chooses 1...
+            write("What is your name?\n> "); // ...ask for his name...
             char name[100];
             size_t name_size = sizeof(name);
             choice = read_input(name, name_size);
             if (choice > 0 && name[choice - 1] == '\n') {
                 name[choice - 1] = '\0';
             }
-            Player player = create_player(name);
+            Player player = create_player(name); // ...initialize the player...
             while(true){
+                // ...and start the game!
+                //
+                // Take away hunger and health every day...
                 player.hunger += 5;
                 player.health -= 2;
-                clamp_stats(&player);
+                clamp_stats(&player); // ...but make sure it doesn't go above or below the limit!
+                // Only called when the player is wanted by the police
                 if (player.wanted) {
                     write("You are wanted by the police!\n");
+                    // Small chance to get caught
                     if(random_int(1, 50, current_time()) > 45) {
                         write("The police have caught you. Game over.\n");
                         break;
                     }
                 }
+                // The player loses after reaching 0 health...
                 if (player.health <= 0) {
                     write("You have died. Game over.\n");
                     break;
                 }
+                // ...and after reaching 100 hunger
                 if (player.hunger >= 100) {
                     write("You have starved to death. Game over.\n");
                     break;
@@ -90,6 +107,7 @@ int crime_main(){
                     write("You have survived for 30 days. You win!\n");
                     break;
                 }
+                // Actual main loop
                 print_player_info(&player);
                 write("1. Eat\n");
                 write("2. Sleep\n");
@@ -156,9 +174,11 @@ int crime_main(){
 
             break;
         }
+        // If the player chose 2, quit the game
         else if (input[0] == '2') {
             break;
         }
     }
+    // Exit successfully
     return 0;
 }

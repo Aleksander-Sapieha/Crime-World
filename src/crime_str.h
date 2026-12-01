@@ -1,3 +1,8 @@
+// File: Aleksander-Sapieha/Crime-World/src/crime_str.h
+// COPYRIGHT: Public domain
+// PURPOSE: Create functions related to strings
+
+// Make sure the header is included only once
 #ifndef _CRIME_STR_H
 #define _CRIME_STR_H 1
 

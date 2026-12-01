@@ -1,4 +1,4 @@
-// File: Aleksander-Sapieha/Crime-World/src/crime_bool.h
+// File: Aleksander-Sapieha/Crime-World/src/crime_lib.h
 // COPYRIGHT: Public domain
 // PURPOSE: Define miscellaneous functions and constants
 
