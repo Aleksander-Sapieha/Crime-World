@@ -5,6 +5,8 @@
 
 // Defined in assembly
 extern long time_buffer[20];
+
+// Get the current time. Defined in assembly
 extern long get_time(long *buffer, long size);
 
 // Include required headers

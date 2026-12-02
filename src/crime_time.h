@@ -7,6 +7,7 @@
 #ifndef _CRIME_TIME_H
 #define _CRIME_TIME_H 1
 
+// Get the current time
 long current_time();
 
 #endif // _CRIME_TIME_H

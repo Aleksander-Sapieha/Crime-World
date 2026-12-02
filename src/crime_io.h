@@ -7,10 +7,14 @@
 #ifndef _CRIME_IO_H
 #define _CRIME_IO_H 1
 
-extern void write_char(const char); // This was defined in write.lnasm64 and write.wnasm64
+// Defined in Assembly. 
+// this function prints a single character
+extern void write_char(const char);
 
-// Both do the same thing
+// This function prints a string
 void print(const char *str);
+
+// This function prints a string
 void write(const char *str);
 
 #endif // _CRIME_IO_H

@@ -6,11 +6,13 @@
 #ifndef _CRIME_BOOL_H
 #define _CRIME_BOOL_H 1
 
-// C uses 1 and 0 like true and false
+// Used in the bool type
 #define true 1
+
+// Used in the bool type
 #define false 0
 
-// Define the bool type
+// Either true pr false
 typedef _Bool bool;
 
 #endif // _CRIME_BOOL_H

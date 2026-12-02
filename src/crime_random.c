@@ -6,7 +6,7 @@
 // Header file
 #include "crime_random.h"
 
-// Roll a random number
+// This rolls a random number from min to max
 int random_int(int min, int max, long seed) {
     // Simple linear congruential generator (LCG) for pseudo-random numbers
     seed = (seed * 1103515245 + 12345) & 0x7fffffff;

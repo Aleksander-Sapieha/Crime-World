@@ -14,7 +14,8 @@ extern long read_input(char *buffer, long size);
 #include "crime_random.h"
 #include "crime_lib.h"
 
-// Make sure stats don't go above 100 or below 0
+// Makes sure stats don't go above 100 or below 0
+// This function takes a single argument: A pointer to the player
 void clamp_stats(Player *player) {
     if (player->health < 0) player->health = 0;
     if (player->health > 100) player->health = 100;
@@ -27,6 +28,7 @@ void clamp_stats(Player *player) {
 
 
 // Main login of the game
+// This function takes no arguments
 int crime_main(){
     char input[2];
     // Main menu

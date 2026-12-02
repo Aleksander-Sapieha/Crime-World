@@ -10,6 +10,8 @@
 #include "crime_io.h"
 
 // Initialize the player with default stats
+// This function takes one argument: Player's name,
+// and returns the player object
 Player create_player(const char *name) {
     Player player;
     _strcpy(player.name, name);
@@ -24,6 +26,7 @@ Player create_player(const char *name) {
 }
 
 // Print stats to the player
+// This function takes one argument: A pointer to the player
 void print_player_info(const Player *player) {
     char buffer[12]; // Buffer to hold string representation of integers
     write("Player Info:\n");

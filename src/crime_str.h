@@ -7,8 +7,10 @@
 #ifndef _CRIME_STR_H
 #define _CRIME_STR_H 1
 
+// Copy a string
 char *_strcpy(char *dest, const char *src);
 
+// Move int to a buffer
 void itob (int num, char *buffer);
 
 #endif // _CRIME_STR_H

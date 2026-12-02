@@ -6,10 +6,11 @@
 // Include the header file
 #include "crime_io.h"
 
-// Defined in Assembly
+// Defined in Assembly. 
+// this function prints a single character
 extern void write_char(char c);
 
-// This..
+// This function prints a string
 void print(const char *str) {
     while(*str) {
         write_char(*str++);
@@ -17,7 +18,7 @@ void print(const char *str) {
 
 }
 
-// ...and this both do the same thing
+// This function prints a string
 void write(const char *str){
     print(str);
 }

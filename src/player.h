@@ -8,6 +8,8 @@
 #define _PLAYER_H 1
 
 #include "crime_bool.h"
+
+// Define the Player type
 typedef struct {
     char name[50];
     int health;
@@ -18,8 +20,14 @@ typedef struct {
     int stamina;
 } Player;
 
+
+// Initialize the player with default stats
+// This function takes one argument: Player's name,
+// and returns the player object
 Player create_player(const char *name);
 
+// Print stats to the player
+// This function takes one argument: A pointer to the player
 void print_player_info(const Player *player);
 
 #endif // _PLAYER_H
