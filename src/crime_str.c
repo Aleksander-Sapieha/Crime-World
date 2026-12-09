@@ -3,6 +3,10 @@
 // PURPOSE: Define functions created in crime_str.h
 // CONTACT: Aleksander Sapieha <sourceguy68@gmail.com>
 
+#ifdef __cplusplus
+extern "C" {
+#endif // __cplusplus
+
 // Include required headers
 #include "crime_str.h"
 
@@ -39,3 +43,6 @@ void itob (int num, char *buffer) {
         buffer[i - j - 1] = temp;
     }
 }
+#ifdef __cplusplus
+}
+#endif // __cplusplus

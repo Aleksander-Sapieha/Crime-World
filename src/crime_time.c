@@ -3,6 +3,10 @@
 // PURPOSE: Define functions created in crime_time.h
 // CONTACT: Aleksander Sapieha <sourceguy68@gmail.com>
 
+#ifdef __cplusplus
+extern "C" {
+#endif // __cplusplus
+
 // Defined in assembly
 extern long time_buffer[20];
 
@@ -16,3 +20,6 @@ extern long get_time(long *buffer, long size);
 long current_time(void) {
     return get_time(time_buffer, 20);
 }
+#ifdef __cplusplus
+}
+#endif // __cplusplus
