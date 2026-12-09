@@ -11,8 +11,6 @@ extern "C" {
 #ifndef _PLAYER_H
 #define _PLAYER_H 1
 
-#include "crime_bool.h"
-
 // Define the Player type
 typedef struct {
     char name[50];
