@@ -5,10 +5,10 @@
 #
 
 # Constants
-CC = gcc # C compiler for Linux
-WINCC = x86_64-w64-mingw32-gcc # C compiler for Windows
+CC = g++ # C++ compiler for Linux
+WINCC = x86_64-w64-mingw32-g++ # C++ compiler for Windows
 NASM = nasm # Assembler for both
-CFLAGS = -std=c23
+CFLAGS = -std=c++26
 
 # Build both Windows and Linux
 all: linux windows
@@ -21,8 +21,8 @@ linux: c
 # Compile all C files to object files
 c:
 	@mkdir -p build
-	@$(CC) $(CFLAGS) -c src/main.c -o build/main.o
-	@$(CC) $(CFLAGS) -c src/player.c -o build/player.o
+	@$(CC) $(CFLAGS) -c src/main.cpp -o build/main.o
+	@$(CC) $(CFLAGS) -c src/player.cpp -o build/player.o
 
 # Build and install the game. You can start it by running "crime" as a command
 install: linux
@@ -32,8 +32,8 @@ install: linux
 # Link all object files into a Windows executable
 windows:
 	@mkdir -p build
-	@$(WINCC) $(CFLAGS) -c src/main.c -o build/main.obj
-	@$(WINCC) $(CFLAGS) -c src/player.c -o build/player.obj
+	@$(WINCC) $(CFLAGS) -c src/main.cpp -o build/main.obj
+	@$(WINCC) $(CFLAGS) -c src/player.cpp -o build/player.obj
 	@$(WINCC) build/main.obj build/player.obj -o build/CrimeWorld.exe
 
 # Delete all build files

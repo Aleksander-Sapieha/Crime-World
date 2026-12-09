@@ -1,6 +1,6 @@
-// File: Aleksander-Sapieha/Crime-World/src/main.c
+// File: Aleksander-Sapieha/Crime-World/src/main.cpp
 // COPYRIGHT: Public domain
-// PURPOSE: Define the main function, and the gamed logic
+// PURPOSE: Define the main function, and the game logic
 // CONTACT: Aleksander Sapieha <sourceguy68@gmail.com>
 
 // Defined in assembly. Reads input from the user into a buffer.
@@ -8,36 +8,12 @@
 //   buffer - pointer to the buffer where input will be stored
 //   size - size of the buffer
 
-
-#ifdef __cplusplus
-extern "C" {
-#endif // __cplusplus
-
 // Standard includes
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
+#include <iostream>
+#include <cstdlib>
 
 // Custom includes
-#include "player.h"
-
-static bool read_line(char *buffer, size_t size) {
-    if (fgets(buffer, (int)size, stdin) == NULL) {
-        return false;
-    }
-
-    size_t length = strlen(buffer);
-    if (length > 0 && buffer[length - 1] == '\n') {
-        buffer[length - 1] = '\0';
-    } else if (!feof(stdin)) {
-        int character;
-        while ((character = getchar()) != '\n' && character != EOF) {
-        }
-        buffer[0] = '\0';
-    }
-
-    return true;
-}
+#include "player.hpp"
 
 // Makes sure stats don't go above 100 or below 0
 // This function takes a single argument: A pointer to the player
@@ -55,32 +31,23 @@ void clamp_stats(Player *player) {
 // Main logic of the game
 // This function takes no arguments
 int main(int argc, char **argv) {
-    char name[100];
-    char input[16];
+    std::string name;
+    std::string input;
     // Main menu
     while (true) {
-        puts("=== CRIME WORLD ===");
-        puts("1. Play");
-        puts("2. Quit");
-        printf("> ");
-        if (!read_line(input, sizeof(input))) {
-            break;
-        }
-        if (strcmp(input, "1") == 0) { // If player chooses 1...
+        std::cout << "=== CRIME WORLD ===" << std::endl;
+        std::cout << "1. Play" << std::endl;
+        std::cout << "2. Quit" << std::endl;
+        std::cout << "> ";
+        std::cin >> input;
+        if (input == "1") { // If player chooses 1...
             if (argc > 1) {
-                strncpy(name, argv[1], sizeof(name) - 1);
-                name[sizeof(name) - 1] = '\0';
+                name = argv[1];
             } else {
-                puts("What is your name?");
-                printf("> "); // ...ask for his name...
+                std::cout << "What is your name?" << std::endl;
+                std::cout << "> "; // ...ask for his name...
 
-                if (!read_line(name, sizeof(name))) {
-                    break;
-                }
-                if (name[0] == '\0') {
-                    puts("Please enter a name.");
-                    continue;
-                }
+                std::cin >> name;
             }
             Player player = create_player(name); // ...initialize the player...
             while (true) {
@@ -92,44 +59,42 @@ int main(int argc, char **argv) {
                 puts("4. Commit Crime");
                 puts("5. Quit");
                 printf("> ");
-                if (!read_line(input, sizeof(input))) {
-                    return EXIT_SUCCESS;
-                }
+                std::cin >> input;
 
-                if (strcmp(input, "1") == 0) {
+                if (input == "1") {
                     if (player.hunger <= 0) {
-                        puts("You are not hungry.");
+                        std::cout << "You are not hungry." << std::endl;
                         continue;
                     }
                     if (player.money < 5) {
-                        puts("You don't have enough money to eat.");
+                        std::cout << "You don't have enough money to eat." << std::endl;
                         continue;
                     }
                     player.hunger -= 10;
                     player.money -= 5;
                     clamp_stats(&player);
                 }
-                else if (strcmp(input, "2") == 0) {
+                else if (input == "2") {
                     if (player.stamina >= 100) {
-                        puts("You are already fully rested.");
+                        std::cout << "You are already fully rested." << std::endl;
                         continue;
                     }
                     player.stamina += 20;
                     player.health += 10;
                     clamp_stats(&player);
                 }
-                else if (strcmp(input, "3") == 0) {
+                else if (input == "3") {
                     if (player.stamina < 10) {
-                        puts("You are too tired to work.");
+                        std::cout << "You are too tired to work." << std::endl;
                         continue;
                     }
                     player.money += 1;
                     player.stamina -= 10;
                     clamp_stats(&player);
                 }
-                else if (strcmp(input, "4") == 0) {
+                else if (input == "4") {
                     if (player.stamina < 10) {
-                        puts("You are too tired to commit a crime.");
+                        std::cout << "You are too tired to commit a crime." << std::endl;
                         continue;
                     }
                     player.wanted = true;
@@ -137,10 +102,10 @@ int main(int argc, char **argv) {
                     player.stamina -= 5;
                     clamp_stats(&player);
                 }
-                else if (strcmp(input, "5") == 0) {
+                else if (input == "5") {
                     break;
                 } else {
-                    puts("Please choose an option from 1 to 5.");
+                    std::cout << "Please choose an option from 1 to 5." << std::endl;
                     continue;
                 }
 
@@ -152,51 +117,48 @@ int main(int argc, char **argv) {
                 clamp_stats(&player);
 
                 if (player.wanted) {
-                    puts("You are wanted by the police!");
+                    std::cout << "You are wanted by the police!" << std::endl;
                     if (rand() % 50 > 45) {
-                        puts("The police have caught you. Game over.");
+                        std::cout << "The police have caught you. Game over." << std::endl;
                         break;
                     }
                 }
                 if (player.health <= 0) {
-                    puts("You have died. Game over.");
+                    std::cout << "You have died. Game over." << std::endl;
                     break;
                 }
                 if (player.hunger >= 100) {
-                    puts("You have starved to death. Game over.");
+                    std::cout << "You have starved to death. Game over." << std::endl;
                     break;
                 }
                 if (player.days_survived == 5 && player.wanted) {
-                    puts("You start feeling like you're being watched.");
-                    puts("Press enter to continue...");
-                    if (!read_line(input, sizeof(input))) {
-                        return EXIT_SUCCESS;
-                    }
+                    std::cout << "You start feeling like you're being watched." << std::endl;
+                    std::cout << "Press enter to continue..." << std::endl;
+                    std::cin.get();
                 }
                 if (player.days_survived == 10 && player.wanted) {
-                    puts("The police have caught you. Game over.");
+                    std::cout << "The police have caught you. Game over." << std::endl;
                     break;
                 }
                 if (player.days_survived == 10 && !player.wanted) {
-                    puts("You have survived for 10 days without getting caught. You feel safe.");
-                    break;
+                    std::cout << "You have survived for 10 days without getting caught. You feel safe." << std::endl;
                 }
                 if (player.days_survived == 15) {
-                    puts("You have survived for 15 days. You feel accomplished.");
+                    std::cout << "You have survived for 15 days. You feel accomplished." << std::endl;
                     if (player.wanted) {
-                        puts("However, you are still wanted by the police. Be careful.");
+                        std::cout << "However, you are still wanted by the police. Be careful." << std::endl;
                     }
-                    break;
                 }
                 if (player.days_survived == 20) {
-                    puts("You have survived for 20 days. You feel like a true survivor.");
+                    std::cout << "You have survived for 20 days. You feel like a true survivor." << std::endl;
                     if (player.wanted) {
-                        puts("However, you are still wanted by the police. Be careful.");
+                        std::cout << "However, you are still wanted by the police. Be careful." << std::endl;
                     }
-                    break;
                 }
                 if (player.days_survived == 30) {
-                    puts("You have survived for 30 days. You win!");
+                    std::cout << "You have survived for 30 days. You win!" << std::endl;
+                    std::cout << "Press enter to exit..." << std::endl;
+                    std::cin.get();
                     break;
                 }
             }
@@ -204,16 +166,12 @@ int main(int argc, char **argv) {
             break;
         }
         // If the player chose 2, quit the game
-        else if (strcmp(input, "2") == 0) {
+        else if (input == "2") {
             break;
         } else {
-            puts("Please choose 1 or 2.");
+            std::cout << "Please choose 1 or 2." << std::endl;
         }
     }
     // Exit successfully
     return EXIT_SUCCESS;
 }
-
-#ifdef __cplusplus
-}
-#endif // __cplusplus
