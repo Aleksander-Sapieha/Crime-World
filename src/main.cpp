@@ -48,12 +48,12 @@ int main(int argc, char **argv) {
             while (true) {
                 // ...and start the game!
                 print_player_info(&player);
-                puts("1. Eat");
-                puts("2. Sleep");
-                puts("3. Work");
-                puts("4. Commit Crime");
-                puts("5. Quit");
-                printf("> ");
+                std::cout << "1. Eat" << std::endl;
+                std::cout << "2. Sleep" << std::endl;
+                std::cout << "3. Work" << std::endl;
+                std::cout << "4. Commit Crime" << std::endl;
+                std::cout << "5. Quit" << std::endl;
+                std::cout << "> ";
                 std::cin >> input;
 
                 if (input == "1") {
