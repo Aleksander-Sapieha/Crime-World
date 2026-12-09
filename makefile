@@ -3,19 +3,39 @@
 # PURPOSE: Build script for the Crime-World project
 # CONTACT: Aleksander Sapieha <sourceguy68@gmail.com> 
 #
-# FUNCTIONAL DESCRIPTION:
-#   PROGRAM WILL:
-#		1. Call another script, that will compile the source into an executable
 
-# This calls the makefile in the src directory, which is where the actual build happens
-all:
-	@cd src && make all
-	@cd ..
+# Constants
+CC = gcc # C compiler for Linux
+WINCC = x86_64-w64-mingw32-gcc # C compiler for Windows
+NASM = nasm # Assembler for both
+CFLAGS = -std=c23
 
-# Delete the built files
+# Build both Windows and Linux
+all: linux windows
+
+# LINUX
+# Link all object files into an ELF executable
+linux: c
+	@$(CC) build/main.o build/player.o -o build/crime
+
+# Compile all C files to object files
+c:
+	@mkdir -p build
+	@$(CC) $(CFLAGS) -c src/main.c -o build/main.o
+	@$(CC) $(CFLAGS) -c src/player.c -o build/player.o
+
+# Build and install the game. You can start it by running "crime" as a command
+install: linux
+	@install -m 755 build/crime /usr/local/bin/crime
+
+# WINDOWS
+# Link all object files into a Windows executable
+windows:
+	@mkdir -p build
+	@$(WINCC) $(CFLAGS) -c src/main.c -o build/main.obj
+	@$(WINCC) $(CFLAGS) -c src/player.c -o build/player.obj
+	@$(WINCC) build/main.obj build/player.obj -o build/CrimeWorld.exe
+
+# Delete all build files
 clean:
-	@cd src && make clean
-
-# Install the built files to the system
-install:
-	@cd src && make install
+	@rm -f src/*.o src/*.obj build/*.obj build/*.o src/crime src/CrimeWorld.exe build/crime build/CrimeWorld.exe
