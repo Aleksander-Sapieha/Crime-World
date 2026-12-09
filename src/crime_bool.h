@@ -12,7 +12,7 @@
 // Used in the bool type
 #define false 0
 
-// Either true pr false
+// Either true or false
 typedef _Bool bool;
 
 #endif // _CRIME_BOOL_H
