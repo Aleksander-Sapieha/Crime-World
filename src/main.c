@@ -54,7 +54,7 @@ void clamp_stats(Player *player) {
 
 // Main logic of the game
 // This function takes no arguments
-int main(int argc, char *argv[]) {
+int main(int argc, char **argv) {
     char name[100];
     char input[16];
     // Main menu
@@ -211,7 +211,7 @@ int main(int argc, char *argv[]) {
         }
     }
     // Exit successfully
-    return 0;
+    return EXIT_SUCCESS;
 }
 
 #ifdef __cplusplus
