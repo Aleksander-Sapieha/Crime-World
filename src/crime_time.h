@@ -1,4 +1,4 @@
-// File: Aleksander-Sapieha/Crime-World/src/crime_str.h
+// File: Aleksander-Sapieha/Crime-World/src/crime_time.h
 // COPYRIGHT: Public domain
 // PURPOSE: Create functions related to time
 // CONTACT: Aleksander Sapieha <sourceguy68@gmail.com>
@@ -8,6 +8,6 @@
 #define _CRIME_TIME_H 1
 
 // Get the current time
-long current_time();
+long current_time(void);
 
 #endif // _CRIME_TIME_H

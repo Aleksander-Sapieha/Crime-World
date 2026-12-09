@@ -3,7 +3,10 @@
 // PURPOSE: Define the main function, and the gamed logic
 // CONTACT: Aleksander Sapieha <sourceguy68@gmail.com>
 
-// Defined in assembly
+// Defined in assembly. Reads input from the user into a buffer.
+// Parameters:
+//   buffer - pointer to the buffer where input will be stored
+//   size - size of the buffer
 extern long read_input(char *buffer, long size);
 
 // All required includes
@@ -29,7 +32,7 @@ void clamp_stats(Player *player) {
 
 // Main login of the game
 // This function takes no arguments
-int crime_main(){
+int crime_main(void){
     char input[2];
     // Main menu
     while (true){

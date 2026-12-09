@@ -1,4 +1,4 @@
-// File: Aleksander-Sapieha/Crime-World/src/crime_str.h
+// File: Aleksander-Sapieha/Crime-World/src/crime_str.c
 // COPYRIGHT: Public domain
 // PURPOSE: Define functions created in crime_str.h
 // CONTACT: Aleksander Sapieha <sourceguy68@gmail.com>
