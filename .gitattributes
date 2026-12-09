@@ -4,13 +4,6 @@
 # CONTACT: Aleksander Sapieha <sourceguy68@gmail.com> 
 
 # Bind extensions to the correct language...
-*.lnasm64 linguist-language=Assembly
-*.wnasm64 linguist-language=Assembly
 *.gitattributes linguist-language=gitattributes
 *.gitignore linguist-language=ignorelist
 
-# ...and enable detecting them
-*.lnasm64 linguist-detectable=true
-*.wnasm64 linguist-detectable=true
-*.gitattributes linguist-detectable=true
-*.gitignore linguist-detectable=true

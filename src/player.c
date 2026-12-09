@@ -7,18 +7,19 @@
 extern "C" {
 #endif // __cplusplus
 
-#include "player.h"
+// Standard includes
+#include <string.h>
+#include <stdio.h>
 
-#include "crime_bool.h"
-#include "crime_str.h"
-#include "crime_io.h"
+// Custom includes
+#include "player.h"
 
 // Initialize the player with default stats
 // This function takes one argument: Player's name,
 // and returns the player object
 Player create_player(const char *name) {
     Player player;
-    _strcpy(player.name, name);
+    strncpy(player.name, name, sizeof(player.name) - 1);
     player.name[sizeof(player.name) - 1] = '\0'; // Ensure null-termination
     player.health = 100;
     player.hunger = 0;
@@ -32,28 +33,14 @@ Player create_player(const char *name) {
 // Print stats to the player
 // This function takes one argument: A pointer to the player
 void print_player_info(const Player *player) {
-    char buffer[12]; // Buffer to hold string representation of integers
-    write("Player Info:\n");
-    write("Name: ");
-    write(player->name);
-    write("\nHealth: ");
-    itob(player->health, buffer);
-    write(buffer);
-    write("\nHunger: ");
-    itob(player->hunger, buffer);
-    write(buffer);
-    write("\nMoney: ");
-    itob(player->money, buffer);
-    write(buffer);
-    write("\nWanted: ");
-    write(player->wanted ? "Yes" : "No");
-    write("\nDays Survived: ");
-    itob(player->days_survived, buffer);
-    write(buffer);
-    write("\nStamina: ");
-    itob(player->stamina, buffer);
-    write(buffer);
-    write("\n");
+    puts("Player Info:");
+    printf("Name: %s\n", player->name);
+    printf("Health: %d\n", player->health);
+    printf("Hunger: %d\n", player->hunger);
+    printf("Money: %d\n", player->money);
+    printf("Wanted: %s\n", player->wanted ? "Yes" : "No");
+    printf("Days Survived: %d\n", player->days_survived);
+    printf("Stamina: %d\n", player->stamina);
 }
 
 #ifdef __cplusplus

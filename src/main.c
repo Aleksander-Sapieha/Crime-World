@@ -13,16 +13,31 @@
 extern "C" {
 #endif // __cplusplus
 
-extern long read_input(char *buffer, long size);
+// Standard includes
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
 
-
-// All required includes
-#include "crime_io.h"
-#include "crime_bool.h"
+// Custom includes
 #include "player.h"
-#include "crime_time.h"
-#include "crime_random.h"
-#include "crime_lib.h"
+
+static bool read_line(char *buffer, size_t size) {
+    if (fgets(buffer, (int)size, stdin) == NULL) {
+        return false;
+    }
+
+    size_t length = strlen(buffer);
+    if (length > 0 && buffer[length - 1] == '\n') {
+        buffer[length - 1] = '\0';
+    } else if (!feof(stdin)) {
+        int character;
+        while ((character = getchar()) != '\n' && character != EOF) {
+        }
+        buffer[0] = '\0';
+    }
+
+    return true;
+}
 
 // Makes sure stats don't go above 100 or below 0
 // This function takes a single argument: A pointer to the player
@@ -37,159 +52,162 @@ void clamp_stats(Player *player) {
 }
 
 
-// Main login of the game
+// Main logic of the game
 // This function takes no arguments
-int crime_main(void){
-    char input[2];
+int main(int argc, char *argv[]) {
+    char name[100];
+    char input[16];
     // Main menu
-    while (true){
-        write("=== CRIME WORLD ===\n");
-        write("1. Play\n");
-        write("2. Quit\n");
-        write("> ");
-        size_t input_size = 2;
-        long choice = read_input(input, input_size);
-        if (choice > 0 && input[choice - 1] == '\n') {
-            input[choice - 1] = '\0';
+    while (true) {
+        puts("=== CRIME WORLD ===");
+        puts("1. Play");
+        puts("2. Quit");
+        printf("> ");
+        if (!read_line(input, sizeof(input))) {
+            break;
         }
-        if (input[0] == '1') { // If player chooses 1...
-            write("What is your name?\n> "); // ...ask for his name...
-            char name[100];
-            size_t name_size = sizeof(name);
-            choice = read_input(name, name_size);
-            if (choice > 0 && name[choice - 1] == '\n') {
-                name[choice - 1] = '\0';
+        if (strcmp(input, "1") == 0) { // If player chooses 1...
+            if (argc > 1) {
+                strncpy(name, argv[1], sizeof(name) - 1);
+                name[sizeof(name) - 1] = '\0';
+            } else {
+                puts("What is your name?");
+                printf("> "); // ...ask for his name...
+
+                if (!read_line(name, sizeof(name))) {
+                    break;
+                }
+                if (name[0] == '\0') {
+                    puts("Please enter a name.");
+                    continue;
+                }
             }
             Player player = create_player(name); // ...initialize the player...
-            while(true){
+            while (true) {
                 // ...and start the game!
-                //
-                // Take away hunger and health every day...
-                player.hunger += 5;
-                player.health -= 2;
-                clamp_stats(&player); // ...but make sure it doesn't go above or below the limit!
-                // Only called when the player is wanted by the police
-                if (player.wanted) {
-                    write("You are wanted by the police!\n");
-                    // Small chance to get caught
-                    if(random_int(1, 50, current_time()) > 45) {
-                        write("The police have caught you. Game over.\n");
-                        break;
-                    }
-                }
-                // The player loses after reaching 0 health...
-                if (player.health <= 0) {
-                    write("You have died. Game over.\n");
-                    break;
-                }
-                // ...and after reaching 100 hunger
-                if (player.hunger >= 100) {
-                    write("You have starved to death. Game over.\n");
-                    break;
-                }
-                if (player.days_survived == 5 && player.wanted) {
-                    write("You start feeling like you're being watched.\n");
-                    write("Press enter to continue...\n");
-                    char input[2];
-                    size_t input_size = sizeof(input);
-                    read_input(input, input_size); // Wait for user input
-                }
-                if (player.days_survived == 10 && player.wanted) {
-                    write("The police have caught you. Game over.\n");
-                    break;
-                }
-                if (player.days_survived == 10 && !player.wanted) {
-                    write("You have survived for 10 days without getting caught. You feel safe.\n");
-                    break;
-                }
-                if (player.days_survived == 15) {
-                    write("You have survived for 15 days. You feel accomplished.\n");
-                    if (player.wanted) {
-                        write("However, you are still wanted by the police. Be careful.\n");
-                    }
-                    break;
-                }
-                if (player.days_survived == 20) {
-                    write("You have survived for 20 days. You feel like a true survivor.\n");
-                    if (player.wanted) {
-                        write("However, you are still wanted by the police. Be careful.\n");
-                    }
-                    break;
-                }
-                if (player.days_survived == 30) {
-                    write("You have survived for 30 days. You win!\n");
-                    break;
-                }
-                // Actual main loop
                 print_player_info(&player);
-                write("1. Eat\n");
-                write("2. Sleep\n");
-                write("3. work\n");
-                write("4. Commit Crime\n");
-                write("5. Quit\n");
-                write("> ");
-                size_t input_size = 2;
-                choice = read_input(input, input_size);
-                if (choice > 0 && input[choice - 1] == '\n') {
-                    input[choice - 1] = '\0';
+                puts("1. Eat");
+                puts("2. Sleep");
+                puts("3. Work");
+                puts("4. Commit Crime");
+                puts("5. Quit");
+                printf("> ");
+                if (!read_line(input, sizeof(input))) {
+                    return EXIT_SUCCESS;
                 }
-                if (input[0] == '1') {
+
+                if (strcmp(input, "1") == 0) {
                     if (player.hunger <= 0) {
-                        write("You are not hungry.\n");
+                        puts("You are not hungry.");
                         continue;
                     }
                     if (player.money < 5) {
-                        write("You don't have enough money to eat.\n");
+                        puts("You don't have enough money to eat.");
                         continue;
                     }
                     player.hunger -= 10;
                     player.money -= 5;
                     clamp_stats(&player);
-
-
                 }
-                else if (input[0] == '2') {
+                else if (strcmp(input, "2") == 0) {
                     if (player.stamina >= 100) {
-                        write("You are already fully rested.\n");
+                        puts("You are already fully rested.");
                         continue;
                     }
                     player.stamina += 20;
                     player.health += 10;
                     clamp_stats(&player);
-
                 }
-                else if (input[0] == '3') {
+                else if (strcmp(input, "3") == 0) {
                     if (player.stamina < 10) {
-                        write("You are too tired to work.\n");
+                        puts("You are too tired to work.");
                         continue;
                     }
                     player.money += 1;
                     player.stamina -= 10;
                     clamp_stats(&player);
-
                 }
-                else if (input[0] == '4') {
+                else if (strcmp(input, "4") == 0) {
                     if (player.stamina < 10) {
-                        write("You are too tired to commit a crime.\n");
+                        puts("You are too tired to commit a crime.");
                         continue;
                     }
                     player.wanted = true;
                     player.money += 50;
                     player.stamina -= 5;
                     clamp_stats(&player);
-
                 }
-                else if (input[0] == '5') {
+                else if (strcmp(input, "5") == 0) {
+                    break;
+                } else {
+                    puts("Please choose an option from 1 to 5.");
+                    continue;
+                }
+
+                player.days_survived++;
+
+                // Take away hunger and health each day.
+                player.hunger += 5;
+                player.health -= 2;
+                clamp_stats(&player);
+
+                if (player.wanted) {
+                    puts("You are wanted by the police!");
+                    if (rand() % 50 > 45) {
+                        puts("The police have caught you. Game over.");
+                        break;
+                    }
+                }
+                if (player.health <= 0) {
+                    puts("You have died. Game over.");
                     break;
                 }
-                player.days_survived++;
+                if (player.hunger >= 100) {
+                    puts("You have starved to death. Game over.");
+                    break;
+                }
+                if (player.days_survived == 5 && player.wanted) {
+                    puts("You start feeling like you're being watched.");
+                    puts("Press enter to continue...");
+                    if (!read_line(input, sizeof(input))) {
+                        return EXIT_SUCCESS;
+                    }
+                }
+                if (player.days_survived == 10 && player.wanted) {
+                    puts("The police have caught you. Game over.");
+                    break;
+                }
+                if (player.days_survived == 10 && !player.wanted) {
+                    puts("You have survived for 10 days without getting caught. You feel safe.");
+                    break;
+                }
+                if (player.days_survived == 15) {
+                    puts("You have survived for 15 days. You feel accomplished.");
+                    if (player.wanted) {
+                        puts("However, you are still wanted by the police. Be careful.");
+                    }
+                    break;
+                }
+                if (player.days_survived == 20) {
+                    puts("You have survived for 20 days. You feel like a true survivor.");
+                    if (player.wanted) {
+                        puts("However, you are still wanted by the police. Be careful.");
+                    }
+                    break;
+                }
+                if (player.days_survived == 30) {
+                    puts("You have survived for 30 days. You win!");
+                    break;
+                }
             }
 
             break;
         }
         // If the player chose 2, quit the game
-        else if (input[0] == '2') {
+        else if (strcmp(input, "2") == 0) {
             break;
+        } else {
+            puts("Please choose 1 or 2.");
         }
     }
     // Exit successfully
