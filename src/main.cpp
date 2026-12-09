@@ -24,7 +24,7 @@ void clamp_stats(Player *player) {
 
 
 // Main logic of the game
-// This function takes no arguments
+// This function takes command line arguments and starts the game loop
 int main(int argc, char **argv) {
     std::string name;
     std::string input;
