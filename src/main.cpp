@@ -3,11 +3,6 @@
 // PURPOSE: Define the main function, and the game logic
 // CONTACT: Aleksander Sapieha <sourceguy68@gmail.com>
 
-// Defined in assembly. Reads input from the user into a buffer.
-// Parameters:
-//   buffer - pointer to the buffer where input will be stored
-//   size - size of the buffer
-
 // Standard includes
 #include <iostream>
 #include <cstdlib>
