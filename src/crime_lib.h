@@ -3,6 +3,10 @@
 // PURPOSE: Define miscellaneous functions and constants
 // CONTACT: Aleksander Sapieha <sourceguy68@gmail.com>
 
+#ifdef __cplusplus
+extern "C" {
+#endif // __cplusplus
+
 // Make sure the header is included only once
 #ifndef CRIME_LIB_H
 #define CRIME_LIB_H 1
@@ -19,3 +23,7 @@
 #endif // defined(__x86_64__) || defined(_M_X64)
 
 #endif // CRIME_LIB_H
+
+#ifdef __cplusplus
+}
+#endif // __cplusplus

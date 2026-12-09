@@ -3,6 +3,10 @@
 // PURPOSE: Define the bool related constants
 // CONTACT: Aleksander Sapieha <sourceguy68@gmail.com>
 
+#ifdef __cplusplus
+extern "C" {
+#endif // __cplusplus
+
 // Include the header file
 #include "crime_io.h"
 
@@ -23,3 +27,7 @@ void write(const char *str){
     print(str);
 }
 
+
+#ifdef __cplusplus
+}
+#endif // __cplusplus

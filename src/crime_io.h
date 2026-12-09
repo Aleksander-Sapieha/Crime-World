@@ -3,6 +3,10 @@
 // PURPOSE: Create functions defined in crime_io.c
 // CONTACT: Aleksander Sapieha <sourceguy68@gmail.com>
 
+#ifdef __cplusplus
+extern "C" {
+#endif // __cplusplus
+
 // Make sure the header is included one once
 #ifndef _CRIME_IO_H
 #define _CRIME_IO_H 1
@@ -18,3 +22,7 @@ void print(const char *str);
 void write(const char *str);
 
 #endif // _CRIME_IO_H
+
+#ifdef __cplusplus
+}
+#endif // __cplusplus

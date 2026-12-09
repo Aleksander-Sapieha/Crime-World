@@ -7,7 +7,14 @@
 // Parameters:
 //   buffer - pointer to the buffer where input will be stored
 //   size - size of the buffer
+
+
+#ifdef __cplusplus
+extern "C" {
+#endif // __cplusplus
+
 extern long read_input(char *buffer, long size);
+
 
 // All required includes
 #include "crime_io.h"
@@ -188,3 +195,7 @@ int crime_main(void){
     // Exit successfully
     return 0;
 }
+
+#ifdef __cplusplus
+}
+#endif // __cplusplus

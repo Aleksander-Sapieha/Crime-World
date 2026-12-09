@@ -3,6 +3,10 @@
 // PURPOSE: Define the bool related constants
 // CONTACT: Aleksander Sapieha <sourceguy68@gmail.com>
 
+#ifdef __cplusplus
+extern "C" {
+#endif // __cplusplus
+
 #ifndef _CRIME_BOOL_H
 #define _CRIME_BOOL_H 1
 
@@ -16,3 +20,7 @@
 typedef _Bool bool;
 
 #endif // _CRIME_BOOL_H
+
+#ifdef __cplusplus
+}
+#endif // __cplusplus

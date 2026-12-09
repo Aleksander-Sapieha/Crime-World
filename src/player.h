@@ -3,6 +3,10 @@
 // PURPOSE: Create the player struct, and create functions defined in player.c
 // CONTACT: Aleksander Sapieha <sourceguy68@gmail.com>
 
+#ifdef __cplusplus
+extern "C" {
+#endif // __cplusplus
+
 // Make sure the header is included one once
 #ifndef _PLAYER_H
 #define _PLAYER_H 1
@@ -31,3 +35,7 @@ Player create_player(const char *name);
 void print_player_info(const Player *player);
 
 #endif // _PLAYER_H
+
+#ifdef __cplusplus
+}
+#endif // __cplusplus

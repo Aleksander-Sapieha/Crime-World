@@ -3,6 +3,10 @@
 // PURPOSE: Define functions created in player.h
 // CONTACT: Aleksander Sapieha <sourceguy68@gmail.com>
 
+#ifdef __cplusplus
+extern "C" {
+#endif // __cplusplus
+
 #include "player.h"
 
 #include "crime_bool.h"
@@ -51,3 +55,7 @@ void print_player_info(const Player *player) {
     write(buffer);
     write("\n");
 }
+
+#ifdef __cplusplus
+}
+#endif // __cplusplus
