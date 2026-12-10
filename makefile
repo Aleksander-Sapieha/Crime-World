@@ -7,7 +7,7 @@
 CC = g++ # C++ compiler
 CFLAGS = -std=c++26
 
-SRC = src/main.cpp src/player.cpp
+SRC = src/main.cpp src/player.cpp src/save.cpp
 
 all: linux windows
 

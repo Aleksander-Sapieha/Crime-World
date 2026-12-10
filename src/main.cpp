@@ -10,6 +10,7 @@
 
 // Standard includes
 #include <iostream>
+#include <filesystem>
 #include <print>
 #include <cstdlib>
 #include <string>
@@ -17,6 +18,7 @@
 
 // Custom includes
 #include "player.hpp"
+#include "save.hpp"
 
 // Makes sure stats don't go above 100 or below 0
 // This function takes a single argument: A pointer to the player
@@ -44,18 +46,39 @@ int main(int argc, char **argv) {
         std::print("> ");
         std::cin >> input;
         if (std::cmp_equal(std::stoi(input), 1)) { // If player chooses 1...
-            if (argc > 1) {
-                name = argv[1];
-            } else {
-                std::println("What is your name?");
-                std::print("> "); // ...ask for his name...
-
-                std::cin >> name;
+            std::string save_path;
+            if (!get_save_path(save_path)) {
+                return EXIT_FAILURE;
             }
-            Player player = create_player(name); // ...initialize the player...
+            std::error_code error;
+            bool save_exists = std::filesystem::exists(save_path, error);
+            if (error) {
+                std::cerr << "Failed to check save file: " << error.message() << std::endl;
+                return EXIT_FAILURE;
+            }
+            Player player;
+            if (save_exists) {
+                if (!load_player(player, save_path)) {
+                    return EXIT_FAILURE;
+                }
+            }
+            else{
+                if (argc > 1) {
+                    name = argv[1];
+                } else {
+                    std::println("What is your name?");
+                    std::print("> "); // ...ask for his name...
+
+                    std::cin >> name;
+                }
+                player = create_player(name); // ...initialize the player...
+            }
             while (true) {
                 // ...and start the game!
                 print_player_info(&player);
+                if (!save_player(&player, save_path)) {
+                    return EXIT_FAILURE;
+                }
                 std::println("1. Eat");
                 std::println("2. Sleep");
                 std::println("3. Work");
