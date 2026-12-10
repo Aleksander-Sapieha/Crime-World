@@ -8,7 +8,7 @@
 #error This file requires a C++ compiler.
 #endif
 
-// Make sure the header is included one once
+// Make sure the header is included only once
 #pragma once
 
 // Standard includes
