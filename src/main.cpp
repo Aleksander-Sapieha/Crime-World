@@ -5,7 +5,9 @@
 
 // Standard includes
 #include <iostream>
+#include <print>
 #include <cstdlib>
+#include <string>
 
 // Custom includes
 #include "player.hpp"
@@ -30,17 +32,17 @@ int main(int argc, char **argv) {
     std::string input;
     // Main menu
     while (true) {
-        std::cout << "=== CRIME WORLD ===" << std::endl;
-        std::cout << "1. Play" << std::endl;
-        std::cout << "2. Quit" << std::endl;
-        std::cout << "> ";
+        std::println("=== CRIME WORLD ===\n");
+        std::println("1. Play");
+        std::println("2. Quit");
+        std::print("> ");
         std::cin >> input;
         if (input == "1") { // If player chooses 1...
             if (argc > 1) {
                 name = argv[1];
             } else {
-                std::cout << "What is your name?" << std::endl;
-                std::cout << "> "; // ...ask for his name...
+                std::println("What is your name?");
+                std::print("> "); // ...ask for his name...
 
                 std::cin >> name;
             }
@@ -48,21 +50,21 @@ int main(int argc, char **argv) {
             while (true) {
                 // ...and start the game!
                 print_player_info(&player);
-                std::cout << "1. Eat" << std::endl;
-                std::cout << "2. Sleep" << std::endl;
-                std::cout << "3. Work" << std::endl;
-                std::cout << "4. Commit Crime" << std::endl;
-                std::cout << "5. Quit" << std::endl;
-                std::cout << "> ";
+                std::println("1. Eat");
+                std::println("2. Sleep");
+                std::println("3. Work");
+                std::println("4. Commit Crime");
+                std::println("5. Quit");
+                std::print("> ");
                 std::cin >> input;
 
                 if (input == "1") {
                     if (player.hunger <= 0) {
-                        std::cout << "You are not hungry." << std::endl;
+                        std::println("You are not hungry.");
                         continue;
                     }
                     if (player.money < 5) {
-                        std::cout << "You don't have enough money to eat." << std::endl;
+                        std::println("You don't have enough money to eat.");
                         continue;
                     }
                     player.hunger -= 10;
@@ -71,7 +73,7 @@ int main(int argc, char **argv) {
                 }
                 else if (input == "2") {
                     if (player.stamina >= 100) {
-                        std::cout << "You are already fully rested." << std::endl;
+                        std::println("You are already fully rested.");
                         continue;
                     }
                     player.stamina += 20;
@@ -80,7 +82,7 @@ int main(int argc, char **argv) {
                 }
                 else if (input == "3") {
                     if (player.stamina < 10) {
-                        std::cout << "You are too tired to work." << std::endl;
+                        std::println("You are too tired to work.");
                         continue;
                     }
                     player.money += 1;
@@ -89,7 +91,7 @@ int main(int argc, char **argv) {
                 }
                 else if (input == "4") {
                     if (player.stamina < 10) {
-                        std::cout << "You are too tired to commit a crime." << std::endl;
+                        std::println("You are too tired to commit a crime.");
                         continue;
                     }
                     player.wanted = true;
@@ -100,7 +102,7 @@ int main(int argc, char **argv) {
                 else if (input == "5") {
                     break;
                 } else {
-                    std::cout << "Please choose an option from 1 to 5." << std::endl;
+                    std::println("Please choose an option from 1 to 5.");
                     continue;
                 }
 
@@ -112,47 +114,47 @@ int main(int argc, char **argv) {
                 clamp_stats(&player);
 
                 if (player.wanted) {
-                    std::cout << "You are wanted by the police!" << std::endl;
+                    std::println("You are wanted by the police!");
                     if (rand() % 50 > 45) {
-                        std::cout << "The police have caught you. Game over." << std::endl;
+                        std::println("The police have caught you. Game over.");
                         break;
                     }
                 }
                 if (player.health <= 0) {
-                    std::cout << "You have died. Game over." << std::endl;
+                    std::println("You have died. Game over.");
                     break;
                 }
                 if (player.hunger >= 100) {
-                    std::cout << "You have starved to death. Game over." << std::endl;
+                    std::println("You have starved to death. Game over.");
                     break;
                 }
                 if (player.days_survived == 5 && player.wanted) {
-                    std::cout << "You start feeling like you're being watched." << std::endl;
-                    std::cout << "Press enter to continue..." << std::endl;
+                    std::println("You start feeling like you're being watched.");
+                    std::println("Press enter to continue...");
                     std::cin.get();
                 }
                 if (player.days_survived == 10 && player.wanted) {
-                    std::cout << "The police have caught you. Game over." << std::endl;
+                    std::println("The police have caught you. Game over.");
                     break;
                 }
                 if (player.days_survived == 10 && !player.wanted) {
-                    std::cout << "You have survived for 10 days without getting caught. You feel safe." << std::endl;
+                    std::println("You have survived for 10 days without getting caught. You feel safe.");
                 }
                 if (player.days_survived == 15) {
-                    std::cout << "You have survived for 15 days. You feel accomplished." << std::endl;
+                    std::println("You have survived for 15 days. You feel accomplished.");
                     if (player.wanted) {
-                        std::cout << "However, you are still wanted by the police. Be careful." << std::endl;
+                        std::println("However, you are still wanted by the police. Be careful.");
                     }
                 }
                 if (player.days_survived == 20) {
-                    std::cout << "You have survived for 20 days. You feel like a true survivor." << std::endl;
+                    std::println("You have survived for 20 days. You feel like a true survivor.");
                     if (player.wanted) {
-                        std::cout << "However, you are still wanted by the police. Be careful." << std::endl;
+                        std::println("However, you are still wanted by the police. Be careful.");
                     }
                 }
                 if (player.days_survived == 30) {
-                    std::cout << "You have survived for 30 days. You win!" << std::endl;
-                    std::cout << "Press enter to exit..." << std::endl;
+                    std::println("You have survived for 30 days. You win!");
+                    std::println("Press enter to exit...");
                     std::cin.get();
                     break;
                 }

@@ -4,38 +4,20 @@
 # CONTACT: Aleksander Sapieha <sourceguy68@gmail.com> 
 #
 
-# Constants
-CC = g++ # C++ compiler for Linux
-WINCC = x86_64-w64-mingw32-g++ # C++ compiler for Windows
-NASM = nasm # Assembler for both
+CC = g++ # C++ compiler
 CFLAGS = -std=c++26
 
-# Build both Windows and Linux
+SRC = src/main.cpp src/player.cpp
+
 all: linux windows
 
-# LINUX
-# Link all object files into an ELF executable
-linux: c
-	@$(CC) build/main.o build/player.o -o build/crime
-
-# Compile all C files to object files
-c:
+linux:
 	@mkdir -p build
-	@$(CC) $(CFLAGS) -c src/main.cpp -o build/main.o
-	@$(CC) $(CFLAGS) -c src/player.cpp -o build/player.o
+	@$(CC) $(CFLAGS) $(SRC) -o build/crime
 
-# Build and install the game. You can start it by running "crime" as a command
-install: linux
-	@install -m 755 build/crime /usr/local/bin/crime
-
-# WINDOWS
-# Link all object files into a Windows executable
 windows:
 	@mkdir -p build
-	@$(WINCC) $(CFLAGS) -c src/main.cpp -o build/main.obj
-	@$(WINCC) $(CFLAGS) -c src/player.cpp -o build/player.obj
-	@$(WINCC) build/main.obj build/player.obj -o build/CrimeWorld.exe
+	@x86_64-w64-mingw32-g++ $(CFLAGS) $(SRC) -lstdc++exp -o build/CrimeWorld.exe
 
-# Delete all build files
 clean:
-	@rm -f src/*.o src/*.obj build/*.obj build/*.o src/crime src/CrimeWorld.exe build/crime build/CrimeWorld.exe
+	@rm -rf build

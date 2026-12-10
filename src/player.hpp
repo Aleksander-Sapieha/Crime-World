@@ -6,6 +6,9 @@
 // Make sure the header is included one once
 #pragma once
 
+// Standard includes
+#include <string>
+
 // Define the Player type
 typedef struct {
     std::string name;
