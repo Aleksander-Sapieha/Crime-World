@@ -167,7 +167,7 @@ int main(int argc, char **argv) {
         else if (input == "2") {
             break;
         } else {
-            std::cout << "Please choose 1 or 2." << std::endl;
+            std::println("Please choose 1 or 2.");
         }
     }
     // Exit successfully
