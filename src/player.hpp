@@ -3,8 +3,16 @@
 // PURPOSE: Create the player struct, and create functions defined in player.cpp
 // CONTACT: Aleksander Sapieha <sourceguy68@gmail.com>
 
-// Make sure the header is included one once
+// Check for C++ compiler
+#ifndef __cplusplus
+#error This file requires a C++ compiler.
+#endif
+
+// Make sure the header is included only once
 #pragma once
+
+// Standard includes
+#include <string>
 
 // Define the Player type
 typedef struct {
