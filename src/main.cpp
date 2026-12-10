@@ -3,6 +3,11 @@
 // PURPOSE: Define the main function, and the game logic
 // CONTACT: Aleksander Sapieha <sourceguy68@gmail.com>
 
+// Check for C++ compiler
+#ifndef __cplusplus
+#error This file requires a C++ compiler.
+#endif
+
 // Standard includes
 #include <iostream>
 #include <print>
