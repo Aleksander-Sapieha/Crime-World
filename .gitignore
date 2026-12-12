@@ -15,3 +15,6 @@ crime
 
 # Windows executable
 CrimeWorld.exe
+
+# Build directory
+/build/

@@ -8,13 +8,15 @@
 #error This file requires a C++ compiler.
 #endif
 
-// Standard includes
+// Standard includes and third-party includes
 #include <cstdlib>
 #include <filesystem>
 #include <fstream>
 #include <iomanip>
 #include <iostream>
 #include <utility>
+#include <sourceguy/print.hpp>
+#include <sourceguy/terminal.hpp>
 
 // Custom includes
 #include "save.hpp"
@@ -28,7 +30,11 @@ bool get_save_path(std::string &filename) {
     const char *variable = "APPDATA";
 #endif
     if (base == nullptr || *base == '\0') {
-        std::cerr << "Cannot locate save file: " << variable << " is not set." << std::endl;
+        terminal::set_color(TERMINAL_COLOR_RED);
+        terminal::set_text_style(TERMINAL_TEXT_BOLD);
+        print::errorln("Cannot locate save file: ", variable, " is not set.");
+        terminal::set_color(TERMINAL_COLOR_DEFAULT);
+        terminal::set_text_style(TERMINAL_TEXT_DEFAULT);
         return false;
     }
 #ifndef _WIN32
@@ -46,22 +52,35 @@ bool save_player(const Player *player, const std::string &filename) {
         std::filesystem::create_directories(parent, error);
     }
     if (error) {
-        std::cerr << "Failed to create save directory: " << error.message() << std::endl;
+        terminal::set_color(TERMINAL_COLOR_RED);
+        terminal::set_text_style(TERMINAL_TEXT_BOLD);
+        print::errorln("Failed to create save directory: ", error.message());
+        terminal::set_color(TERMINAL_COLOR_DEFAULT);
+        terminal::set_text_style(TERMINAL_TEXT_DEFAULT);
         return false;
     }
 
     std::ofstream file(filename);
     if (!file) {
-        std::cerr << "Failed to open file for saving: " << filename << std::endl;
+        terminal::set_color(TERMINAL_COLOR_RED);
+        terminal::set_text_style(TERMINAL_TEXT_BOLD);
+        print::errorln("Failed to open file for saving: ", filename);
+        terminal::set_color(TERMINAL_COLOR_DEFAULT);
+        terminal::set_text_style(TERMINAL_TEXT_DEFAULT);
         return false;
     }
     file << "CRIME_WORLD_SAVE 1\n"
          << std::quoted(player->name) << '\n'
          << player->health << ' ' << player->hunger << ' ' << player->money << ' '
          << player->wanted << ' ' << player->days_survived << ' ' << player->stamina << '\n';
+
     file.close();
     if (!file) {
-        std::cerr << "Failed to write save file: " << filename << std::endl;
+        terminal::set_color(TERMINAL_COLOR_RED);
+        terminal::set_text_style(TERMINAL_TEXT_BOLD);
+        print::errorln("Failed to write save file: ", filename);
+        terminal::set_color(TERMINAL_COLOR_DEFAULT);
+        terminal::set_text_style(TERMINAL_TEXT_DEFAULT);
         return false;
     }
     return true;
@@ -70,7 +89,11 @@ bool save_player(const Player *player, const std::string &filename) {
 bool load_player(Player &player, const std::string &filename) {
     std::ifstream file(filename);
     if (!file) {
-        std::cerr << "Failed to open file for loading: " << filename << std::endl;
+        terminal::set_color(TERMINAL_COLOR_RED);
+        terminal::set_text_style(TERMINAL_TEXT_BOLD);
+        print::errorln("Failed to open file for loading: ", filename);
+        terminal::set_color(TERMINAL_COLOR_DEFAULT);
+        terminal::set_text_style(TERMINAL_TEXT_DEFAULT);
         return false;
     }
 
@@ -86,12 +109,20 @@ bool load_player(Player &player, const std::string &filename) {
         loaded.hunger < 0 || loaded.hunger > 100 ||
         loaded.money < 0 || loaded.days_survived < 0 ||
         loaded.stamina < 0 || loaded.stamina > 100) {
-        std::cerr << "Invalid or unsupported save file: " << filename << std::endl;
+        terminal::set_color(TERMINAL_COLOR_RED);
+        terminal::set_text_style(TERMINAL_TEXT_BOLD);
+        print::errorln("Invalid or unsupported save file: ", filename);
+        terminal::set_color(TERMINAL_COLOR_DEFAULT);
+        terminal::set_text_style(TERMINAL_TEXT_DEFAULT);
         return false;
     }
     file >> std::ws;
     if (file.bad() || !file.eof()) {
-        std::cerr << "Invalid or unsupported save file: " << filename << std::endl;
+        terminal::set_color(TERMINAL_COLOR_RED);
+        terminal::set_text_style(TERMINAL_TEXT_BOLD);
+        print::errorln("Invalid or unsupported save file: ", filename);
+        terminal::set_color(TERMINAL_COLOR_DEFAULT);
+        terminal::set_text_style(TERMINAL_TEXT_DEFAULT);
         return false;
     }
     loaded.wanted = wanted == 1;
