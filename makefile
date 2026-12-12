@@ -6,18 +6,27 @@
 
 CC = g++ # C++ compiler
 CFLAGS = -std=c++26
+CPPFLAGS = -Isrc
 
 SRC = src/main.cpp src/player.cpp src/save.cpp
+HEADERS = src/player.hpp src/save.hpp
+UNITY_SRC = build/crime-world.cpp
+TARGET = build/crime
 
-all: linux windows
+.PHONY: all linux clean
 
-linux:
+all: linux
+
+linux: $(TARGET)
+
+$(TARGET): $(UNITY_SRC)
+	@$(CC) $(CFLAGS) $(CPPFLAGS) $(UNITY_SRC) -o $@
+
+$(UNITY_SRC): $(SRC) $(HEADERS) | build
+	@printf '#include "../src/main.cpp"\n#include "../src/player.cpp"\n#include "../src/save.cpp"\n' > $@
+
+build:
 	@mkdir -p build
-	@$(CC) $(CFLAGS) $(SRC) -o build/crime
-
-windows:
-	@mkdir -p build
-	@x86_64-w64-mingw32-g++ $(CFLAGS) $(SRC) -lstdc++exp -o build/CrimeWorld.exe
 
 clean:
 	@rm -rf build
