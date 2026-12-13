@@ -4,26 +4,19 @@
 # CONTACT: Aleksander Sapieha <sourceguy68@gmail.com> 
 #
 
-CC = g++ # C++ compiler
-CFLAGS = -std=c++26
-CPPFLAGS = -Isrc
+CC = gcc # C++ compiler
+CFLAGS = -std=c23
 
-SRC = src/main.cpp src/player.cpp src/save.cpp
-HEADERS = src/player.hpp src/save.hpp
-UNITY_SRC = build/crime-world.cpp
+SRC = src/main.c src/player.c src/save.c
+HEADERS = src/player.h src/save.h
 TARGET = build/crime
 
-.PHONY: all linux clean
 
 all: linux
 
-linux: $(TARGET)
-
-$(TARGET): $(UNITY_SRC)
-	@$(CC) $(CFLAGS) $(CPPFLAGS) $(UNITY_SRC) -o $@
-
-$(UNITY_SRC): $(SRC) $(HEADERS) | build
-	@printf '#include "../src/main.cpp"\n#include "../src/player.cpp"\n#include "../src/save.cpp"\n' > $@
+linux: 
+	@mkdir -p build
+	@$(CC) $(CFLAGS) $(SRC) -o $(TARGET)
 
 build:
 	@mkdir -p build
