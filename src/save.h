@@ -4,22 +4,26 @@
 // CONTACT: Aleksander Sapieha <sourceguy68@gmail.com>
 
 // Check for C++ compiler
-#ifndef __cplusplus
-#error This file requires a C++ compiler.
+#ifdef __cplusplus
+extern "C" {
 #endif
 
 // Make sure the header is included only once
 #pragma once
 
 // Standard includes
-#include <string>
+#include <string.h>
 
 // Custom includes
-#include "player.hpp"
+#include "player.h"
 
 // Function declarations for saving and loading player data
-bool get_save_path(std::string &filename);
+bool get_save_path(char **filename);
 
-bool save_player(const Player *player, const std::string &filename);
+bool save_player(const Player *player, const char *filename);
 
-bool load_player(Player &player, const std::string &filename);
+bool load_player(Player *player, const char *filename);
+
+#ifdef __cplusplus
+}
+#endif
