@@ -99,7 +99,11 @@ int main(int argc, char **argv) {
                 }
                 player = create_player(name); // ...initialize the player...
                 if (player.name == NULL) {
+                    set_color(TERMINAL_COLOR_RED);
+                    set_text_style(TERMINAL_TEXT_BOLD);
                     errorln("Failed to create player.");
+                    set_color(TERMINAL_COLOR_DEFAULT);
+                    set_text_style(TERMINAL_TEXT_DEFAULT);
                     free(save_path);
                     return EXIT_FAILURE;
                 }
