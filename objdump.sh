@@ -1,0 +1,22 @@
+mkdir -p .dump
+objdump -D build/player.o > .dump/player.c-decompiled
+objdump -S build/player.o > .dump/player.c-source
+objdump -t build/player.o > .dump/player.c-symbol
+objdump -h build/player.o > .dump/player.c-header
+objdump -r build/player.o > .dump/player.c-relocs
+objdump -s build/player.o > .dump/player.c-contents
+objdump -x build/player.o > .dump/player.c-allh
+objdump -D build/save.o > .dump/save.c-decompiled
+objdump -S build/save.o > .dump/save.c-source
+objdump -t build/save.o > .dump/save.c-symbol
+objdump -h build/save.o > .dump/save.c-header
+objdump -r build/save.o > .dump/save.c-relocs
+objdump -s build/save.o > .dump/save.c-contents
+objdump -x build/save.o > .dump/save.c-allh
+objdump -D build/main.o > .dump/main.c-decompiled
+objdump -S build/main.o > .dump/main.c-source
+objdump -t build/main.o > .dump/main.c-symbol
+objdump -h build/main.o > .dump/main.c-header
+objdump -r build/main.o > .dump/main.c-relocs
+objdump -s build/main.o > .dump/main.c-contents
+objdump -x build/main.o > .dump/main.c-allh
