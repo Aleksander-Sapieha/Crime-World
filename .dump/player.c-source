@@ -1,0 +1,160 @@
+
+build/player.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000000000 <print_int>:
+   0:	55                   	push   %rbp
+   1:	48 89 e5             	mov    %rsp,%rbp
+   4:	48 83 ec 10          	sub    $0x10,%rsp
+   8:	89 7d fc             	mov    %edi,-0x4(%rbp)
+   b:	8b 45 fc             	mov    -0x4(%rbp),%eax
+   e:	89 c6                	mov    %eax,%esi
+  10:	48 8d 05 00 00 00 00 	lea    0x0(%rip),%rax        # 17 <print_int+0x17>
+  17:	48 89 c7             	mov    %rax,%rdi
+  1a:	b8 00 00 00 00       	mov    $0x0,%eax
+  1f:	e8 00 00 00 00       	call   24 <print_int+0x24>
+  24:	c9                   	leave
+  25:	c3                   	ret
+
+0000000000000026 <print_string>:
+  26:	55                   	push   %rbp
+  27:	48 89 e5             	mov    %rsp,%rbp
+  2a:	48 83 ec 10          	sub    $0x10,%rsp
+  2e:	48 89 7d f8          	mov    %rdi,-0x8(%rbp)
+  32:	48 83 7d f8 00       	cmpq   $0x0,-0x8(%rbp)
+  37:	74 06                	je     3f <print_string+0x19>
+  39:	48 8b 45 f8          	mov    -0x8(%rbp),%rax
+  3d:	eb 07                	jmp    46 <print_string+0x20>
+  3f:	48 8d 05 00 00 00 00 	lea    0x0(%rip),%rax        # 46 <print_string+0x20>
+  46:	48 89 c6             	mov    %rax,%rsi
+  49:	48 8d 05 00 00 00 00 	lea    0x0(%rip),%rax        # 50 <print_string+0x2a>
+  50:	48 89 c7             	mov    %rax,%rdi
+  53:	b8 00 00 00 00       	mov    $0x0,%eax
+  58:	e8 00 00 00 00       	call   5d <print_string+0x37>
+  5d:	c9                   	leave
+  5e:	c3                   	ret
+
+000000000000005f <create_player>:
+  5f:	55                   	push   %rbp
+  60:	48 89 e5             	mov    %rsp,%rbp
+  63:	48 83 ec 30          	sub    $0x30,%rsp
+  67:	48 89 7d d8          	mov    %rdi,-0x28(%rbp)
+  6b:	48 89 75 d0          	mov    %rsi,-0x30(%rbp)
+  6f:	48 83 7d d0 00       	cmpq   $0x0,-0x30(%rbp)
+  74:	74 0e                	je     84 <create_player+0x25>
+  76:	48 8b 45 d0          	mov    -0x30(%rbp),%rax
+  7a:	48 89 c7             	mov    %rax,%rdi
+  7d:	e8 00 00 00 00       	call   82 <create_player+0x23>
+  82:	eb 05                	jmp    89 <create_player+0x2a>
+  84:	b8 00 00 00 00       	mov    $0x0,%eax
+  89:	48 89 45 e0          	mov    %rax,-0x20(%rbp)
+  8d:	c7 45 e8 64 00 00 00 	movl   $0x64,-0x18(%rbp)
+  94:	c7 45 ec 00 00 00 00 	movl   $0x0,-0x14(%rbp)
+  9b:	c7 45 f0 00 00 00 00 	movl   $0x0,-0x10(%rbp)
+  a2:	c6 45 f4 00          	movb   $0x0,-0xc(%rbp)
+  a6:	c7 45 f8 00 00 00 00 	movl   $0x0,-0x8(%rbp)
+  ad:	c7 45 fc 5a 00 00 00 	movl   $0x5a,-0x4(%rbp)
+  b4:	48 8b 4d d8          	mov    -0x28(%rbp),%rcx
+  b8:	48 8b 45 e0          	mov    -0x20(%rbp),%rax
+  bc:	48 8b 55 e8          	mov    -0x18(%rbp),%rdx
+  c0:	48 89 01             	mov    %rax,(%rcx)
+  c3:	48 89 51 08          	mov    %rdx,0x8(%rcx)
+  c7:	48 8b 45 f0          	mov    -0x10(%rbp),%rax
+  cb:	48 8b 55 f8          	mov    -0x8(%rbp),%rdx
+  cf:	48 89 41 10          	mov    %rax,0x10(%rcx)
+  d3:	48 89 51 18          	mov    %rdx,0x18(%rcx)
+  d7:	48 8b 45 d8          	mov    -0x28(%rbp),%rax
+  db:	c9                   	leave
+  dc:	c3                   	ret
+
+00000000000000dd <print_player_info>:
+  dd:	55                   	push   %rbp
+  de:	48 89 e5             	mov    %rsp,%rbp
+  e1:	48 83 ec 10          	sub    $0x10,%rsp
+  e5:	48 89 7d f8          	mov    %rdi,-0x8(%rbp)
+  e9:	48 8d 05 00 00 00 00 	lea    0x0(%rip),%rax        # f0 <print_player_info+0x13>
+  f0:	48 89 c7             	mov    %rax,%rdi
+  f3:	e8 2e ff ff ff       	call   26 <print_string>
+  f8:	48 8d 05 00 00 00 00 	lea    0x0(%rip),%rax        # ff <print_player_info+0x22>
+  ff:	48 89 c7             	mov    %rax,%rdi
+ 102:	e8 1f ff ff ff       	call   26 <print_string>
+ 107:	48 8d 05 00 00 00 00 	lea    0x0(%rip),%rax        # 10e <print_player_info+0x31>
+ 10e:	48 89 c7             	mov    %rax,%rdi
+ 111:	e8 10 ff ff ff       	call   26 <print_string>
+ 116:	48 8b 45 f8          	mov    -0x8(%rbp),%rax
+ 11a:	48 8b 00             	mov    (%rax),%rax
+ 11d:	48 89 c7             	mov    %rax,%rdi
+ 120:	e8 01 ff ff ff       	call   26 <print_string>
+ 125:	48 8d 05 00 00 00 00 	lea    0x0(%rip),%rax        # 12c <print_player_info+0x4f>
+ 12c:	48 89 c7             	mov    %rax,%rdi
+ 12f:	e8 f2 fe ff ff       	call   26 <print_string>
+ 134:	48 8d 05 00 00 00 00 	lea    0x0(%rip),%rax        # 13b <print_player_info+0x5e>
+ 13b:	48 89 c7             	mov    %rax,%rdi
+ 13e:	e8 e3 fe ff ff       	call   26 <print_string>
+ 143:	48 8b 45 f8          	mov    -0x8(%rbp),%rax
+ 147:	8b 40 08             	mov    0x8(%rax),%eax
+ 14a:	89 c7                	mov    %eax,%edi
+ 14c:	e8 af fe ff ff       	call   0 <print_int>
+ 151:	48 8d 05 00 00 00 00 	lea    0x0(%rip),%rax        # 158 <print_player_info+0x7b>
+ 158:	48 89 c7             	mov    %rax,%rdi
+ 15b:	e8 c6 fe ff ff       	call   26 <print_string>
+ 160:	48 8d 05 00 00 00 00 	lea    0x0(%rip),%rax        # 167 <print_player_info+0x8a>
+ 167:	48 89 c7             	mov    %rax,%rdi
+ 16a:	e8 b7 fe ff ff       	call   26 <print_string>
+ 16f:	48 8b 45 f8          	mov    -0x8(%rbp),%rax
+ 173:	8b 40 0c             	mov    0xc(%rax),%eax
+ 176:	89 c7                	mov    %eax,%edi
+ 178:	e8 83 fe ff ff       	call   0 <print_int>
+ 17d:	48 8d 05 00 00 00 00 	lea    0x0(%rip),%rax        # 184 <print_player_info+0xa7>
+ 184:	48 89 c7             	mov    %rax,%rdi
+ 187:	e8 9a fe ff ff       	call   26 <print_string>
+ 18c:	48 8d 05 00 00 00 00 	lea    0x0(%rip),%rax        # 193 <print_player_info+0xb6>
+ 193:	48 89 c7             	mov    %rax,%rdi
+ 196:	e8 8b fe ff ff       	call   26 <print_string>
+ 19b:	48 8b 45 f8          	mov    -0x8(%rbp),%rax
+ 19f:	8b 40 10             	mov    0x10(%rax),%eax
+ 1a2:	89 c7                	mov    %eax,%edi
+ 1a4:	e8 57 fe ff ff       	call   0 <print_int>
+ 1a9:	48 8d 05 00 00 00 00 	lea    0x0(%rip),%rax        # 1b0 <print_player_info+0xd3>
+ 1b0:	48 89 c7             	mov    %rax,%rdi
+ 1b3:	e8 6e fe ff ff       	call   26 <print_string>
+ 1b8:	48 8d 05 00 00 00 00 	lea    0x0(%rip),%rax        # 1bf <print_player_info+0xe2>
+ 1bf:	48 89 c7             	mov    %rax,%rdi
+ 1c2:	e8 5f fe ff ff       	call   26 <print_string>
+ 1c7:	48 8b 45 f8          	mov    -0x8(%rbp),%rax
+ 1cb:	0f b6 40 14          	movzbl 0x14(%rax),%eax
+ 1cf:	84 c0                	test   %al,%al
+ 1d1:	74 09                	je     1dc <print_player_info+0xff>
+ 1d3:	48 8d 05 00 00 00 00 	lea    0x0(%rip),%rax        # 1da <print_player_info+0xfd>
+ 1da:	eb 07                	jmp    1e3 <print_player_info+0x106>
+ 1dc:	48 8d 05 00 00 00 00 	lea    0x0(%rip),%rax        # 1e3 <print_player_info+0x106>
+ 1e3:	48 89 c7             	mov    %rax,%rdi
+ 1e6:	e8 3b fe ff ff       	call   26 <print_string>
+ 1eb:	48 8d 05 00 00 00 00 	lea    0x0(%rip),%rax        # 1f2 <print_player_info+0x115>
+ 1f2:	48 89 c7             	mov    %rax,%rdi
+ 1f5:	e8 2c fe ff ff       	call   26 <print_string>
+ 1fa:	48 8d 05 00 00 00 00 	lea    0x0(%rip),%rax        # 201 <print_player_info+0x124>
+ 201:	48 89 c7             	mov    %rax,%rdi
+ 204:	e8 1d fe ff ff       	call   26 <print_string>
+ 209:	48 8b 45 f8          	mov    -0x8(%rbp),%rax
+ 20d:	8b 40 18             	mov    0x18(%rax),%eax
+ 210:	89 c7                	mov    %eax,%edi
+ 212:	e8 e9 fd ff ff       	call   0 <print_int>
+ 217:	48 8d 05 00 00 00 00 	lea    0x0(%rip),%rax        # 21e <print_player_info+0x141>
+ 21e:	48 89 c7             	mov    %rax,%rdi
+ 221:	e8 00 fe ff ff       	call   26 <print_string>
+ 226:	48 8d 05 00 00 00 00 	lea    0x0(%rip),%rax        # 22d <print_player_info+0x150>
+ 22d:	48 89 c7             	mov    %rax,%rdi
+ 230:	e8 f1 fd ff ff       	call   26 <print_string>
+ 235:	48 8b 45 f8          	mov    -0x8(%rbp),%rax
+ 239:	8b 40 1c             	mov    0x1c(%rax),%eax
+ 23c:	89 c7                	mov    %eax,%edi
+ 23e:	e8 bd fd ff ff       	call   0 <print_int>
+ 243:	48 8d 05 00 00 00 00 	lea    0x0(%rip),%rax        # 24a <print_player_info+0x16d>
+ 24a:	48 89 c7             	mov    %rax,%rdi
+ 24d:	e8 d4 fd ff ff       	call   26 <print_string>
+ 252:	90                   	nop
+ 253:	c9                   	leave
+ 254:	c3                   	ret
