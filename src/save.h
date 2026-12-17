@@ -1,4 +1,4 @@
-// File: Aleksander-Sapieha/Crime-World/src/save.hpp
+// File: Aleksander-Sapieha/Crime-World/src/save.h
 // COPYRIGHT: Public domain
 // PURPOSE: Define functions for saving and loading player data
 // CONTACT: Aleksander Sapieha <sourceguy68@gmail.com>
@@ -13,8 +13,6 @@ extern "C" {
 
 // Standard includes
 #include <string.h>
-
-// Custom includes
 #include "player.h"
 
 // Function declarations for saving and loading player data

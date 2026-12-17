@@ -11,7 +11,6 @@ extern "C" {
 // Standard includes and third-party includes
 #include <string.h>
 #include <stdio.h>
-#include <sourceguy/print.h>
 
 // Custom includes
 #include "player.h"
@@ -34,14 +33,14 @@ Player create_player(const char *name) {
 // Print stats to the player
 // This function takes one argument: A pointer to the player
 void print_player_info(const Player *player) {
-    println("Player Info:");
-    println("Name: ", player->name);
-    println("Health:  ", player->health);
-    println("Hunger: ", player->hunger);
-    println("Money: ", player->money);
-    println("Wanted: ", player->wanted ? "Yes" : "No");
-    println("Days Survived: ", player->days_survived);
-    println("Stamina: ", player->stamina);
+    puts("Player Info:");
+    printf("Name: %s\n", player->name);
+    printf("Health:  %d\n", player->health);
+    printf("Hunger: %d\n", player->hunger);
+    printf("Money: %d\n", player->money);
+    printf("Wanted: %s\n", player->wanted ? "Yes" : "No");
+    printf("Days Survived: %d\n", player->days_survived);
+    printf("Stamina: %d\n", player->stamina);
 }
 
 #ifdef __cplusplus
