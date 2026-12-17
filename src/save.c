@@ -17,6 +17,11 @@ extern "C" {
 #include <stdio.h>
 #include <sys/stat.h>
 
+#ifdef _WIN32
+#include <direct.h>
+#define mkdir(path, mode) _mkdir(path)
+#endif
+
 // Custom includes
 #include "save.h"
 
@@ -28,12 +33,12 @@ bool get_save_path(char **filename) {
     const char *base = getenv("APPDATA");
     const char *variable = "APPDATA";
 #endif
-    if (base == NULL || *base == '\0') {
-        printf("\033[1m"); // Set text style to bold
-        fprintf(stderr, "Cannot locate save file: %s is not set.\n", variable);
-        printf("\033[0m"); // Reset text style and color
-        return false;
-    }
+if (base == NULL || *base == '\0') {
+    printf("\033[1m"); // Set text style to bold
+    fprintf(stderr, "Cannot locate save file: %s is not set.\n", variable);
+    printf("\033[0m"); // Reset text style and color
+    return false;
+}
 #ifndef _WIN32
     const char *suffix = "/.crime-world/save.dat";
 #else
