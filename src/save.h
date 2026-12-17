@@ -13,8 +13,6 @@ extern "C" {
 
 // Standard includes
 #include <string.h>
-
-// Custom includes
 #include "player.h"
 
 // Function declarations for saving and loading player data

@@ -76,6 +76,7 @@ int main(int argc, char **argv) {
         set_text_style(TERMINAL_TEXT_DEFAULT);
         println("1. Play");
         println("2. Quit");
+        println("3. Credits");
         input = get_input("> ");
         if (parse_choice(input, &choice) && choice == 1) { // If player chooses 1...
             if (!get_save_path(&save_path)) {
@@ -231,11 +232,18 @@ int main(int argc, char **argv) {
 
             break;
         }
+        else if (parse_choice(input, &choice) && choice == 3) { // If player chooses 3...
+            clear_terminal();
+            println("=== CREDITS ===");
+            println("Crime World developed by Aleksander Sapieha.");
+            println("Press Enter to return to the main menu.");
+            get_input("");
+        }
         // If the player chose 2, quit the game
         else if (parse_choice(input, &choice) && choice == 2) {
             break;
         } else {
-            println("Please choose 1 or 2.");
+            println("Please choose 1, 2, or 3.");
         }
     }
     // Exit successfully
