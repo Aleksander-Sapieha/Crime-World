@@ -11,13 +11,18 @@ extern "C" {
 #define TERMINAL_H_IMPLEMENTATION
 
 // Standard includes
-#include <sourceguy/print.h>
-#include <sourceguy/terminal.h>
-#include <sourceguy/input.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <errno.h>
 
 // Custom includes
 #include "player.h"
 #include "save.h"
+
+void clear_terminal() {
+    printf("\033[2J\033[H");
+}
 
 bool file_exists(const char *filename) {
     FILE *file = fopen(filename, "r");
@@ -71,13 +76,15 @@ int main(int argc, char **argv) {
     // Main menu
     while (true) {
         clear_terminal();
-        set_text_style(TERMINAL_TEXT_BOLD);
-        println("=== CRIME WORLD ===");
-        set_text_style(TERMINAL_TEXT_DEFAULT);
-        println("1. Play");
-        println("2. Quit");
-        println("3. Credits");
-        input = get_input("> ");
+        printf("\033[1m");
+        puts("=== CRIME WORLD ===");
+        printf("\033[0m"); // Reset text style after the title
+        puts("1. Play");
+        puts("2. Quit");
+        puts("3. Credits");
+        char input_buffer[32];
+        scanf("%31s", input_buffer);
+        input = input_buffer;
         if (parse_choice(input, &choice) && choice == 1) { // If player chooses 1...
             if (!get_save_path(&save_path)) {
                 return EXIT_FAILURE;
@@ -94,17 +101,17 @@ int main(int argc, char **argv) {
                 if (argc > 1) {
                     name = argv[1];
                 } else {
-                    println("What is your name?");
-                    name = get_input("> "); // ...ask for his name...
+                    puts("What is your name?");
+                    scanf("%31s", input_buffer);
+                    name = input_buffer; // ...ask for his name...
 
                 }
                 player = create_player(name); // ...initialize the player...
                 if (player.name == NULL) {
-                    set_color(TERMINAL_COLOR_RED);
-                    set_text_style(TERMINAL_TEXT_BOLD);
-                    errorln("Failed to create player.");
-                    set_color(TERMINAL_COLOR_DEFAULT);
-                    set_text_style(TERMINAL_TEXT_DEFAULT);
+                    printf("\033[41m"); // Set text color to red
+                    printf("\033[1m");  // Set text style to bold
+                    fprintf(stderr, "Failed to create player.\n");
+                    printf("\033[0m"); // Reset text style and color
                     free(save_path);
                     return EXIT_FAILURE;
                 }
@@ -113,53 +120,53 @@ int main(int argc, char **argv) {
                 // ...and start the game!
                 clear_terminal();
                 print_player_info(&player);
-                println("");
+                puts("");
                 if (!save_player(&player, save_path)) {
                     free(player.name);
                     free(save_path);
                     return EXIT_FAILURE;
                 }
-                println("1. Eat");
-                println("2. Sleep");
-                println("3. Work");
-                println("4. Commit Crime");
-                println("5. Quit");
-                input = get_input("> ");
+                puts("1. Eat");
+                puts("2. Sleep");
+                puts("3. Work");
+                puts("4. Commit Crime");
+                puts("5. Quit");
+                scanf("%31s", input_buffer);
 
-                if (parse_choice(input, &choice) && choice == 1) {
+                if (parse_choice(input_buffer, &choice) && choice == 1) {
                     if (player.hunger <= 0) {
-                        println("You are not hungry.");
+                        puts("You are not hungry.");
                         continue;
                     }
                     if (player.money < 5) {
-                        println("You don't have enough money to eat.");
+                        puts("You don't have enough money to eat.");
                         continue;
                     }
                     player.hunger -= 10;
                     player.money -= 5;
                     clamp_stats(&player);
                 }
-                else if (parse_choice(input, &choice) && choice == 2) {
+                else if (parse_choice(input_buffer, &choice) && choice == 2) {
                     if (player.stamina >= 100) {
-                        println("You are already fully rested.");
+                        puts("You are already fully rested.");
                         continue;
                     }
                     player.stamina += 20;
                     player.health += 10;
                     clamp_stats(&player);
                 }
-                else if (parse_choice(input, &choice) && choice == 3) {
+                else if (parse_choice(input_buffer, &choice) && choice == 3) {
                     if (player.stamina < 10) {
-                        println("You are too tired to work.");
+                        puts("You are too tired to work.");
                         continue;
                     }
                     player.money += 1;
                     player.stamina -= 10;
                     clamp_stats(&player);
                 }
-                else if (parse_choice(input, &choice) && choice == 4) {
+                else if (parse_choice(input_buffer, &choice) && choice == 4) {
                     if (player.stamina < 10) {
-                        println("You are too tired to commit a crime.");
+                        puts("You are too tired to commit a crime.");
                         continue;
                     }
                     player.wanted = true;
@@ -167,12 +174,12 @@ int main(int argc, char **argv) {
                     player.stamina -= 5;
                     clamp_stats(&player);
                 }
-                else if (parse_choice(input, &choice) && choice == 5) {
+                else if (parse_choice(input_buffer, &choice) && choice == 5) {
                     free(player.name);
                     free(save_path);
                     break;
                 } else {
-                    println("Please choose an option from 1 to 5.");
+                    puts("Please choose an option from 1 to 5.");
                     continue;
                 }
 
@@ -184,47 +191,47 @@ int main(int argc, char **argv) {
                 clamp_stats(&player);
 
                 if (player.wanted) {
-                    println("You are wanted by the police!");
+                    puts("You are wanted by the police!");
                     if (rand() % 50 > 45) {
-                        println("The police have caught you. Game over.");
+                        puts("The police have caught you. Game over.");
                         break;
                     }
                 }
                 if (player.health < 1) {
-                    println("You have died. Game over.");
+                    puts("You have died. Game over.");
                     break;
                 }
                 if (player.hunger >= 100) {
-                    println("You have starved to death. Game over.");
+                    puts("You have starved to death. Game over.");
                     break;
                 }
                 if (player.days_survived == 5 && player.wanted) {
-                    println("You start feeling like you're being watched.");
-                    println("Press enter to continue...");
+                    puts("You start feeling like you're being watched.");
+                    puts("Press enter to continue...");
                     scanf("%*c");
                 }
                 if (player.days_survived == 10 && player.wanted) {
-                    println("The police have caught you. Game over.");
+                    puts("The police have caught you. Game over.");
                     break;
                 }
                 if (player.days_survived == 10 && !player.wanted) {
-                    println("You have survived for 10 days without getting caught. You feel safe.");
+                    puts("You have survived for 10 days without getting caught. You feel safe.");
                 }
                 if (player.days_survived == 15) {
-                    println("You have survived for 15 days. You feel accomplished.");
+                    puts("You have survived for 15 days. You feel accomplished.");
                     if (player.wanted) {
-                        println("However, you are still wanted by the police. Be careful.");
+                        puts("However, you are still wanted by the police. Be careful.");
                     }
                 }
                 if (player.days_survived == 20) {
-                    println("You have survived for 20 days. You feel like a true survivor.");
+                    puts("You have survived for 20 days. You feel like a true survivor.");
                     if (player.wanted) {
-                        println("However, you are still wanted by the police. Be careful.");
+                        puts("However, you are still wanted by the police. Be careful.");
                     }
                 }
                 if (player.days_survived == 30) {
-                    println("You have survived for 30 days. You win!");
-                    println("Press enter to exit...");
+                    puts("You have survived for 30 days. You win!");
+                    puts("Press enter to exit...");
                     scanf("%*c");
                     break;
                 }
@@ -234,16 +241,16 @@ int main(int argc, char **argv) {
         }
         else if (parse_choice(input, &choice) && choice == 3) { // If player chooses 3...
             clear_terminal();
-            println("=== CREDITS ===");
-            println("Crime World developed by Aleksander Sapieha.");
-            println("Press Enter to return to the main menu.");
-            get_input("");
+            puts("=== CREDITS ===");
+            puts("Crime World developed by Aleksander Sapieha.");
+            puts("Press Enter to return to the main menu.");
+            getchar();
         }
         // If the player chose 2, quit the game
         else if (parse_choice(input, &choice) && choice == 2) {
             break;
         } else {
-            println("Please choose 1, 2, or 3.");
+            puts("Please choose 1, 2, or 3.");
         }
     }
     // Exit successfully

@@ -1,4 +1,4 @@
-// File: Aleksander-Sapieha/Crime-World/src/save.cpp
+// File: Aleksander-Sapieha/Crime-World/src/save.c
 // COPYRIGHT: Public domain
 // PURPOSE: Define functions created in save.hpp
 // CONTACT: Aleksander Sapieha <sourceguy68@gmail.com>
@@ -6,17 +6,15 @@
 // Check for C++ compiler
 #ifdef __cplusplus
 extern "C" {
-
 #endif
 
 // Standard includes and third-party includes
-#include <sourceguy/print.h>
-#include <sourceguy/terminal.h>
 #include <stdlib.h>
 #include <errno.h>
 #include <ctype.h>
 #include <stdint.h>
 #include <string.h>
+#include <stdio.h>
 #include <sys/stat.h>
 
 // Custom includes
@@ -30,12 +28,10 @@ bool get_save_path(char **filename) {
     const char *base = getenv("APPDATA");
     const char *variable = "APPDATA";
 #endif
-    if (base == nullptr || *base == '\0') {
-        set_color(TERMINAL_COLOR_RED);
-        set_text_style(TERMINAL_TEXT_BOLD);
-        errorln("Cannot locate save file: ", variable, " is not set.");
-        set_color(TERMINAL_COLOR_DEFAULT);
-        set_text_style(TERMINAL_TEXT_DEFAULT);
+    if (base == NULL || *base == '\0') {
+        printf("\033[1m"); // Set text style to bold
+        fprintf(stderr, "Cannot locate save file: %s is not set.\n", variable);
+        printf("\033[0m"); // Reset text style and color
         return false;
     }
 #ifndef _WIN32
@@ -47,7 +43,7 @@ bool get_save_path(char **filename) {
     size_t suffix_length = strlen(suffix);
     if (base_length > SIZE_MAX - suffix_length - 1 ||
         (*filename = malloc(base_length + suffix_length + 1)) == NULL) {
-        errorln("Failed to allocate save path.");
+        fprintf(stderr, "Failed to allocate save path.\n");
         return false;
     }
     memcpy(*filename, base, base_length);
@@ -58,25 +54,24 @@ bool get_save_path(char **filename) {
 bool save_player(const Player *player, const char *filename) {
     char *parent = strdup(filename);
     if (parent == NULL) {
-        errorln("Failed to allocate save directory path.");
+        fprintf(stderr, "Failed to allocate save directory path.\n");
         return false;
     }
     char *last_slash = strrchr(parent, '/');
-    if (last_slash != nullptr) {
+    if (last_slash != NULL) {
         *last_slash = '\0';
     } else {
         last_slash = strrchr(parent, '\\');
-        if (last_slash != nullptr) {
+        if (last_slash != NULL) {
             *last_slash = '\0';
         }
     }
     if (*parent != '\0') {
         if (mkdir(parent, 0755) != 0 && errno != EEXIST) {
-            set_color(TERMINAL_COLOR_RED);
-            set_text_style(TERMINAL_TEXT_BOLD);
-            errorln("Failed to create save directory: ", strerror(errno));
-            set_color(TERMINAL_COLOR_DEFAULT);
-            set_text_style(TERMINAL_TEXT_DEFAULT);
+            printf("\033[41m"); // Set text color to red
+            printf("\033[1m"); // Set text style to bold
+            fprintf(stderr, "Failed to create save directory: %s\n", strerror(errno));
+            printf("\033[0m"); // Reset text style and color
             free(parent);
             return false;
         }
@@ -84,12 +79,11 @@ bool save_player(const Player *player, const char *filename) {
     free(parent);
 
     FILE *file = fopen(filename, "w");
-    if (file == nullptr) {
-        set_color(TERMINAL_COLOR_RED);
-        set_text_style(TERMINAL_TEXT_BOLD);
-        errorln("Failed to open file for saving: ", filename);
-        set_color(TERMINAL_COLOR_DEFAULT);
-        set_text_style(TERMINAL_TEXT_DEFAULT);
+    if (file == NULL) {
+        printf("\033[41m"); // Set text color to red
+        printf("\033[1m"); // Set text style to bold
+        fprintf(stderr, "Failed to open file for saving: %s\n", filename);
+        printf("\033[0m"); // Reset text style and color
         return false;
     }
     fprintf(file, "CRIME_WORLD_SAVE 1\n");
@@ -105,11 +99,10 @@ bool save_player(const Player *player, const char *filename) {
 
     bool write_failed = ferror(file);
     if (fclose(file) != 0 || write_failed) {
-        set_color(TERMINAL_COLOR_RED);
-        set_text_style(TERMINAL_TEXT_BOLD);
-        errorln("Failed to write save file: ", filename);
-        set_color(TERMINAL_COLOR_DEFAULT);
-        set_text_style(TERMINAL_TEXT_DEFAULT);
+        printf("\033[41m"); // Set text color to red
+        printf("\033[1m"); // Set text style to bold
+        fprintf(stderr, "Failed to write save file: %s\n", filename);
+        printf("\033[0m"); // Reset text style and color
         return false;
     }
     return true;
@@ -120,7 +113,7 @@ static char *read_player_name(FILE *file) {
     size_t capacity = 32;
     char *name = malloc(capacity);
     if (name == NULL) {
-        errorln("Failed to allocate player name.");
+        fprintf(stderr, "Failed to allocate player name.\n");
         return NULL;
     }
 
@@ -139,14 +132,14 @@ static char *read_player_name(FILE *file) {
         }
         if (length == capacity - 1) {
             if (capacity > SIZE_MAX / 2) {
-                errorln("Player name is too long.");
+                fprintf(stderr, "Player name is too long.\n");
                 free(name);
                 return NULL;
             }
             capacity *= 2;
             char *larger = realloc(name, capacity);
             if (larger == NULL) {
-                errorln("Failed to allocate player name.");
+                fprintf(stderr, "Failed to allocate player name.\n");
                 free(name);
                 return NULL;
             }
@@ -165,12 +158,11 @@ static char *read_player_name(FILE *file) {
 
 bool load_player(Player *player, const char *filename) {
     FILE *file = fopen(filename, "r");
-    if (file == nullptr) {
-        set_color(TERMINAL_COLOR_RED);
-        set_text_style(TERMINAL_TEXT_BOLD);
-        errorln("Failed to open file for loading: ", filename);
-        set_color(TERMINAL_COLOR_DEFAULT);
-        set_text_style(TERMINAL_TEXT_DEFAULT);
+    if (file == NULL) {
+        printf("\033[41m"); // Set text color to red
+        printf("\033[1m"); // Set text style to bold
+        fprintf(stderr, "Failed to open file for loading: %s\n", filename);
+        printf("\033[0m"); // Reset text style and color
         return false;
     }
 
@@ -187,11 +179,10 @@ bool load_player(Player *player, const char *filename) {
         loaded.hunger < 0 || loaded.hunger > 100 ||
         loaded.money < 0 || loaded.days_survived < 0 ||
         loaded.stamina < 0 || loaded.stamina > 100) {
-        set_color(TERMINAL_COLOR_RED);
-        set_text_style(TERMINAL_TEXT_BOLD);
-        errorln("Invalid or unsupported save file: ", filename);
-        set_color(TERMINAL_COLOR_DEFAULT);
-        set_text_style(TERMINAL_TEXT_DEFAULT);
+        printf("\033[41m"); // Set text color to red
+        printf("\033[1m"); // Set text style to bold
+        fprintf(stderr, "Invalid or unsupported save file: %s\n", filename);
+        printf("\033[0m"); // Reset text style and color
         free(loaded.name);
         fclose(file);
         return false;
@@ -201,11 +192,10 @@ bool load_player(Player *player, const char *filename) {
         c = fgetc(file);
     } while (c != EOF && isspace((unsigned char)c));
     if (c != EOF || ferror(file)) {
-        set_color(TERMINAL_COLOR_RED);
-        set_text_style(TERMINAL_TEXT_BOLD);
-        errorln("Invalid or unsupported save file: ", filename);
-        set_color(TERMINAL_COLOR_DEFAULT);
-        set_text_style(TERMINAL_TEXT_DEFAULT);
+        printf("\033[41m"); // Set text color to red
+        printf("\033[1m"); // Set text style to bold
+        fprintf(stderr, "Invalid or unsupported save file: %s\n", filename);
+        printf("\033[0m"); // Reset text style and color
         free(loaded.name);
         fclose(file);
         return false;
